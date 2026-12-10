@@ -21,3 +21,11 @@ De fire nye workflows er importeret upubliceret. Den nye runner svarer på port 
 En modelprøve i det nye image og netværk gav VAGTPLAN_READY uden værktøjsbrug eller diff. En midlertidig importfil kunne først ikke læses af n8n-brugeren i containeren. Ejerskabet på kun den fil blev rettet; Header Auth-importen og de fire workflowimporter lykkedes derefter. Den midlertidige credentialfil i containeren blev fjernet.
 
 GitHub-nøglens nuværende rettigheder er læst i browseren: kun det gamle repo, Metadata read og Issues read/write. Tilføjelse af kun Booking-medAI er klargjort, men ingen adgang er ændret uden brugerens særskilte bekræftelse.
+
+## 10. december: adgang bekræftet og første rigtige opgave startet
+
+Brugeren gav derefter den særskilte tilladelse: Ja – tilføj kun Booking-medAI. I GitHubs eksisterende nøgle blev kun dette repo tilføjet, med samme Issues read/write og Metadata read samt uændret udløb. GitHub viste, at opdateringen var gemt. Ingen tokenværdi blev læst eller regenereret.
+
+Den nye n8n-skriveprøve gav HTTP 201 og en kommentar på opsætningsissue 1. Factory 01 præciserede derefter issue 2 med et rigtigt modelkald og satte Ready for approval. Den allerede godkendte konkrete opgave blev frigivet som Approved. De fire tidsplaner blev publiceret, og runneren startede issue 2 automatisk kl. 17:39:42 UTC. Resultat og brugerens senere gennemgang dokumenteres, når de er udført.
+
+Brugeren bad samtidig om workflows, der er lette at forklare. De fire visninger fik A–D-navne og forklarende felter. Skriveversionens tre konstante valg om forhåndsvisning blev fjernet; ejerfilter, gentagelsesbeskyttelse, JSON-kontrol og genlæsning før statusskrivning blev bevaret. Generatorens preview-version blev bevaret. Prøver af alle tre generatorvarianter og forbindelserne i de øvrige workflows bestod sammen med de eksisterende adfærdskontroller. Dette er manuel opsætning under issue 1, ikke en ekstra appopgave.

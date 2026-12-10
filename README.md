@@ -23,7 +23,7 @@ De seks konkrete opgaver er godkendt af brugeren. Der er ikke godkendt en AI-vag
 - Runneren tester selv resultatet, før der afleveres en PR.
 - Brugeren gennemgår koden og prøver resultatet før merge.
 
-[Arkitektur](docs/arkitektur.md) · [Opsætning](docs/opsaetning.md) · [Specifikationsskabelon](templates/specifikation.md) · [Prompt](prompts/refinement.md) · [Kodegenbrug og logbog](docs/logbog.md)
+[Workflows forklaret enkelt](docs/workflows-forklaret.md) · [Arkitektur](docs/arkitektur.md) · [Opsætning](docs/opsaetning.md) · [Specifikationsskabelon](templates/specifikation.md) · [Prompt](prompts/refinement.md) · [Kodegenbrug og logbog](docs/logbog.md)
 
 ## Lokale kontroller
 
