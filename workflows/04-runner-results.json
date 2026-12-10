@@ -1,6 +1,6 @@
 {
   "id": "BookingVagt2026Results04",
-  "name": "Factory 04 - Runnerresultater og svar",
+  "name": "Vagtplan 04 - Runnerresultater og svar",
   "active": false,
   "nodes": [
     {
@@ -171,7 +171,7 @@
           },
           "conditions": [
             {
-              "id": "e6ef748f-957d-4dbc-80c3-aeb9eb0dce2f",
+              "id": "0fb5f036-d82b-4a29-b078-35262734f306",
               "leftValue": "={{ $json.skip }}",
               "rightValue": true,
               "operator": {
@@ -205,7 +205,7 @@
           },
           "conditions": [
             {
-              "id": "4eb2d46b-181c-4b62-adb9-521032d49062",
+              "id": "b82d1714-7c50-45b7-b899-8b02a9798734",
               "leftValue": "={{ $json.status === 'done' }}",
               "rightValue": true,
               "operator": {
@@ -272,7 +272,7 @@
           },
           "conditions": [
             {
-              "id": "4068f560-f333-464a-bbd1-b5b413867128",
+              "id": "3d374abc-ae89-40de-b9a7-e4f908d657d0",
               "leftValue": "={{ $json.comment_needed }}",
               "rightValue": true,
               "operator": {
@@ -382,7 +382,7 @@
           },
           "conditions": [
             {
-              "id": "9f26e206-d32d-4e04-b984-c019974e34b4",
+              "id": "29457014-f354-4e21-8dc8-9b7f2e670354",
               "leftValue": "={{ $json.write }}",
               "rightValue": true,
               "operator": {

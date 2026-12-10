@@ -1,6 +1,6 @@
 {
   "id": "BookingVagt2026Refine01",
-  "name": "Factory 01 - AI præcisering",
+  "name": "Vagtplan 01 - AI præcisering",
   "active": false,
   "nodes": [
     {
@@ -676,7 +676,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## Factory 01: AI-præcisering\nSkrivning: True. Tidsplan aktiveret: True. Workflowet importeres upubliceret.\n\n1. Manuel prøve: læs issue → Claude → valideret specifikation.\n2. Indsæt GitHub-token i den separate credential.\n3. Gennemgå prompt og prøve; byg og importer skriveversionen.\n4. Test kommentar og labels; aktiver derefter tidsplan og Publish.\n\nKun brugeren sætter Approved. Kodeagent og runner startes ikke her.",
+        "content": "## Vagtplan 01: AI-præcisering\nSkrivning: True. Tidsplan aktiveret: True. Workflowet importeres upubliceret.\n\n1. Manuel prøve: læs issue → Claude → valideret specifikation.\n2. Indsæt GitHub-token i den separate credential.\n3. Gennemgå prompt og prøve; byg og importer skriveversionen.\n4. Test kommentar og labels; aktiver derefter tidsplan og Publish.\n\nKun brugeren sætter Approved. Kodeagent og runner startes ikke her.",
         "height": 310,
         "width": 690
       },

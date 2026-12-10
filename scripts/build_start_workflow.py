@@ -27,6 +27,6 @@ add("Basic A", "n8n-nodes-base.stickyNote", {"content": "## Start af en opgave\n
 names = ["Læs køen", "Vælg godkendt opgave", "Læs opgaven igen", "Kontroller godkendelse", "Sæt Building", "Klar til manuel Codex-start"]
 connections = {"Start manuelt": {"main": [[{"node": names[0], "type": "main", "index": 0}]]}, "Hvert andet minut": {"main": [[{"node": names[0], "type": "main", "index": 0}]]}}
 for source, target in zip(names, names[1:]): connections[source] = {"main": [[{"node": target, "type": "main", "index": 0}]]}
-workflow = {"id": "BookingVagt2026Start02", "name": "Factory 02 - Start godkendt opgave", "active": False, "nodes": nodes, "connections": connections, "settings": {"executionOrder": "v1", "executionTimeout": 45}, "pinData": {}, "tags": []}
+workflow = {"id": "BookingVagt2026Start02", "name": "Vagtplan 02 - Start godkendt opgave", "active": False, "nodes": nodes, "connections": connections, "settings": {"executionOrder": "v1", "executionTimeout": 45}, "pinData": {}, "tags": []}
 (ROOT / "workflows/02-start-task.json").write_text(json.dumps(workflow, indent=2, ensure_ascii=False) + "\n")
 print("Bygget 02-start-task.json; importeres upubliceret.")

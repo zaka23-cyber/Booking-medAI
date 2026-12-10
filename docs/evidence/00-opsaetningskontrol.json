@@ -14,5 +14,27 @@
     "issue": 1,
     "reason": "Resource not accessible by personal access token"
   },
-  "real_app_jobs": 0
+  "real_app_jobs": 0,
+  "model_probe": {
+    "status": "done",
+    "summary": "VAGTPLAN_READY",
+    "tools_used": false,
+    "patch_empty": true
+  },
+  "app_specifications_approved": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "new_workflows_imported_unpublished": true,
+  "new_runner_header_credential_imported": true,
+  "n8n_runner_connection": {
+    "workflow": "BookingVagt2026Results04",
+    "runner_reachable": true,
+    "pending_jobs": 0,
+    "execution_exit_code": 0
+  }
 }

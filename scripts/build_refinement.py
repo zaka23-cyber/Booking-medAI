@@ -97,7 +97,7 @@ http("Læs før statusskift", issue_url, [4560, -220])
 code("Bevar brugerens valg", "final-guard.js", [4800, -220])
 http("Sæt Ready for approval", issue_url, [5040, -220], "PATCH", "={{ JSON.stringify({labels: $json.ready_labels}) }}")
 node("Afsluttet", "n8n-nodes-base.code", {"jsCode": "const task = $('Bevar brugerens valg').first().json; return [{json: {issue_number: task.issue.number, issue_url: task.issue.html_url, state: 'Ready for approval', action: task.action, input_key: task.input_key, approved_by_ai: false, completed_at: new Date().toISOString()}}];"}, [5280, -220], 2)
-node("Sådan bruges workflowet", "n8n-nodes-base.stickyNote", {"content": f"## Factory 01: AI-præcisering\nSkrivning: {args.write_to_github}. Tidsplan aktiveret: {args.enable_schedule}. Workflowet importeres upubliceret.\n\n1. Manuel prøve: læs issue → Claude → valideret specifikation.\n2. Indsæt GitHub-token i den separate credential.\n3. Gennemgå prompt og prøve; byg og importer skriveversionen.\n4. Test kommentar og labels; aktiver derefter tidsplan og Publish.\n\nKun brugeren sætter Approved. Kodeagent og runner startes ikke her.", "height": 310, "width": 690}, [0, -440])
+node("Sådan bruges workflowet", "n8n-nodes-base.stickyNote", {"content": f"## Vagtplan 01: AI-præcisering\nSkrivning: {args.write_to_github}. Tidsplan aktiveret: {args.enable_schedule}. Workflowet importeres upubliceret.\n\n1. Manuel prøve: læs issue → Claude → valideret specifikation.\n2. Indsæt GitHub-token i den separate credential.\n3. Gennemgå prompt og prøve; byg og importer skriveversionen.\n4. Test kommentar og labels; aktiver derefter tidsplan og Publish.\n\nKun brugeren sætter Approved. Kodeagent og runner startes ikke her.", "height": 310, "width": 690}, [0, -440])
 for source, target in [
     ("Start manuelt", "Konfiguration"), ("Hvert andet minut", "Konfiguration"), ("Konfiguration", "Læs åbne issues"),
     ("Læs åbne issues", "Udvælg kandidater"), ("Udvælg kandidater", "Læs kommentarer"),
@@ -121,7 +121,7 @@ connect("Skal AI køre?", "Reparer kun i skrivemodus?", output=1)
 connect("Reparer kun i skrivemodus?", "Læs opgaven igen")
 node("Eksisterende forslag", "n8n-nodes-base.code", {"jsCode": "return [{json: {...$input.first().json, preview_only: true, github_writes_performed: false, note: 'Der findes allerede et AI-forslag til dette input; kun status ville blive repareret.'}}];"}, [1920, 580], 2)
 connect("Reparer kun i skrivemodus?", "Eksisterende forslag", output=1)
-workflow = {"id": "BookingVagt2026Refine01", "name": "Factory 01 - AI præcisering", "active": False,
+workflow = {"id": "BookingVagt2026Refine01", "name": "Vagtplan 01 - AI præcisering", "active": False,
             "nodes": nodes, "connections": connections, "settings": {"executionOrder": "v1", "executionTimeout": 110},
             "pinData": {}, "tags": []}
 target = ROOT / "workflows/01-ai-praecisering.json"

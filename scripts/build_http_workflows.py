@@ -71,7 +71,7 @@ request('Sæt Building',"={{ '"+GH+"/issues/' + $json.number }}",[1560,80],'PATC
 request('Start i baggrunden',"={{ '"+HTTP+"/jobs/' + $('Reservation accepteret').first().json.job_id + '/start' }}",[1780,80],'POST','{}',runner=True)
 chain=['Læs køen','Vælg godkendt opgave','Reserver runner','Reservation accepteret','Læs opgaven igen','Kontroller godkendelse','Sæt Building','Start i baggrunden']
 for a,b in zip(chain,chain[1:]):link(a,b)
-write('02-http-start.json','BookingVagt2026Start02','Factory 02 - HTTP-start af godkendt opgave')
+write('02-http-start.json','BookingVagt2026Start02','Vagtplan 02 - HTTP-start af godkendt opgave')
 
 nodes,connections=[],{}
 triggers(['Hent resultater','Læs ventende issues'])
@@ -115,5 +115,5 @@ code('Kontroller genkø',"const states=['Ideas','Refining','Ready for approval',
 request('Genkø efter ejerens svar',"={{ '"+GH+"/issues/' + $json.number }}",[1560,600],'PATCH',"={{ JSON.stringify({labels:$json.labels}) }}")
 chain=['Læs ventende issues','Ventende opgaver','Læs spørgsmål og svar','Find ejerens svar','Genlæs ventende opgave','Kontroller genkø','Genkø efter ejerens svar']
 for a,b in zip(chain,chain[1:]):link(a,b)
-write('04-runner-results.json','BookingVagt2026Results04','Factory 04 - Runnerresultater og svar')
+write('04-runner-results.json','BookingVagt2026Results04','Vagtplan 04 - Runnerresultater og svar')
 print('Bygget 02-http-start.json og 04-runner-results.json; begge importeres upubliceret.')

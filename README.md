@@ -2,7 +2,7 @@
 
 Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcisere den med AI og få Codex til at bygge et forslag til ændringer. Testcasen er en vagtplanlægger til en lille butik.
 
-**Status:** Fabrikkens kode er genbrugt og tilpasset fra den tidligere prototype. Den nye app er ikke bygget endnu. De nye specifikationer skal godkendes af brugeren, og hvert resultat skal gennemgås af brugeren før merge. Ingen gamle skakkørsler tæller som nye opgaver her.
+**Status:** Fabrikkens kode er genbrugt og tilpasset fra den tidligere prototype. Den nye app er ikke bygget endnu. Brugeren har godkendt de seks konkrete specifikationer i issue 2–7. Hvert resultat skal gennemgås af brugeren før merge. Ingen gamle skakkørsler tæller som nye opgaver her.
 
 ## Hvad appen skal kunne
 
@@ -13,7 +13,7 @@ Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcis
 5. Gemme og hente planen lokalt med kontrol af data.
 6. Kopiere en uge og eksportere planen som CSV.
 
-Det er seks foreslåede opgaver. Der er ikke godkendt en AI-vagtfordeler, lønberegning, rigtige medarbejderdata eller en forbindelse til en virksomhed.
+De seks konkrete opgaver er godkendt af brugeren. Der er ikke godkendt en AI-vagtfordeler, lønberegning, rigtige medarbejderdata eller en forbindelse til en virksomhed.
 
 ## Fabrikken
 

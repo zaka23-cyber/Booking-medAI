@@ -77,7 +77,7 @@ for source, target in zip(nodes[2:], nodes[3:]):
     connect(source["name"], target["name"])
 
 workflow = {
-    "id": "BookingVagt2026PR03", "name": "Factory 03 - PR-sporing", "active": False,
+    "id": "BookingVagt2026PR03", "name": "Vagtplan 03 - PR-sporing", "active": False,
     "nodes": nodes, "connections": connections,
     "settings": {"executionOrder": "v1", "executionTimeout": 90},
     "pinData": {}, "tags": [],
