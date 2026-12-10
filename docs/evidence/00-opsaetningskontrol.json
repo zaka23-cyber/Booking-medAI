@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "kind": "setup_checks_not_factory_tasks",
+  "python_tests": 26,
+  "refinement_checks": 14,
+  "start_checks": 7,
+  "pr_status_tests": 10,
+  "http_workflow_checks_passed": true,
+  "agent_image_built": true,
+  "new_model_gateway_created": true,
+  "github_write_test": {
+    "verified": false,
+    "status_code": 403,
+    "issue": 1,
+    "reason": "Resource not accessible by personal access token"
+  },
+  "real_app_jobs": 0
+}

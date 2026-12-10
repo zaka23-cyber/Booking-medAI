@@ -1,0 +1,99 @@
+{
+  "id": "BookingVagt2026Connection00",
+  "name": "Vagtplan 00 - afgrænset GitHub-skriveprøve",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Start manuelt",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "write",
+      "name": "Afgrænset skriveprøve",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.github.com/repos/zaka23-cyber/Booking-medAI/issues/1/comments",
+        "method": "POST",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"body\": \"<!-- booking-vagt-connection:v1 -->\\nForbindelsespr\\u00f8ve fra n8n til det nye repo. Dette er manuel ops\\u00e6tning, ikke en godkendt eller gennemf\\u00f8rt appopgave.\"}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "FactoryGithub2026",
+          "name": "Factory - GitHub eksamensrepo"
+        }
+      }
+    },
+    {
+      "id": "check",
+      "name": "Kontrolresultat",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const r=$input.first().json; return [{json:{write_verified:r.statusCode===201,status_code:r.statusCode,comment_url:r.statusCode===201?r.body.html_url:null,message:r.statusCode===201?'Ny repo-forbindelse bekræftet':r.body?.message}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Start manuelt": {
+      "main": [
+        [
+          {
+            "node": "Afgrænset skriveprøve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Afgrænset skriveprøve": {
+      "main": [
+        [
+          {
+            "node": "Kontrolresultat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 40
+  },
+  "pinData": {}
+}

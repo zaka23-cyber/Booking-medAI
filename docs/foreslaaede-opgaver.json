@@ -1,0 +1,32 @@
+[
+  {
+    "number": 2,
+    "title": "Vagtplan 1: medarbejdere og ugevisning",
+    "url": "https://github.com/zaka23-cyber/Booking-medAI/issues/2"
+  },
+  {
+    "number": 3,
+    "title": "Vagtplan 2: vagter og overlapkontrol",
+    "url": "https://github.com/zaka23-cyber/Booking-medAI/issues/3"
+  },
+  {
+    "number": 4,
+    "title": "Vagtplan 3: tilgængelighed og ugentlige timer",
+    "url": "https://github.com/zaka23-cyber/Booking-medAI/issues/4"
+  },
+  {
+    "number": 5,
+    "title": "Vagtplan 4: vis manglende bemanding",
+    "url": "https://github.com/zaka23-cyber/Booking-medAI/issues/5"
+  },
+  {
+    "number": 6,
+    "title": "Vagtplan 5: gem og hent planen lokalt",
+    "url": "https://github.com/zaka23-cyber/Booking-medAI/issues/6"
+  },
+  {
+    "number": 7,
+    "title": "Vagtplan 6: kopier en uge og eksportér CSV",
+    "url": "https://github.com/zaka23-cyber/Booking-medAI/issues/7"
+  }
+]

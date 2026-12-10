@@ -1,0 +1,46 @@
+{
+  "owner": "zaka23-cyber",
+  "repository": "Booking-medAI",
+  "allowed_issue_author": "zaka23-cyber",
+  "default_branch": "main",
+  "branch_pattern": "issue-{number}",
+  "max_concurrent_builds": 1,
+  "build_timeout_minutes": 30,
+  "isolate_agent": true,
+  "verify_after_agent": true,
+  "verification_commands": [
+    {
+      "name": "Vagtplan",
+      "cwd": "app/vagtplan",
+      "argv": [
+        "node",
+        "--test"
+      ],
+      "require_tests": true
+    },
+    {
+      "name": "Runner",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "runner",
+        "-p",
+        "test_*.py"
+      ],
+      "require_tests": true
+    },
+    {
+      "name": "Workflowkontrakt",
+      "cwd": ".",
+      "argv": [
+        "node",
+        "scripts/verify_http_workflows.mjs"
+      ]
+    }
+  ],
+  "note": "Vagtplanlægger til en lille butik. Én godkendt opgave ad gangen; brugeren gennemgår PR før merge. Modelforbindelsen er isoleret."
+}

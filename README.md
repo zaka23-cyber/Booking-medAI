@@ -1,0 +1,42 @@
+# Booking-medAI: en softwarefabrik med vagtplanlægger
+
+Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcisere den med AI og få Codex til at bygge et forslag til ændringer. Testcasen er en vagtplanlægger til en lille butik.
+
+**Status:** Fabrikkens kode er genbrugt og tilpasset fra den tidligere prototype. Den nye app er ikke bygget endnu. De nye specifikationer skal godkendes af brugeren, og hvert resultat skal gennemgås af brugeren før merge. Ingen gamle skakkørsler tæller som nye opgaver her.
+
+## Hvad appen skal kunne
+
+1. Vise medarbejdere og en uge fra mandag til søndag.
+2. Oprette og ændre vagter og forhindre overlap for samme medarbejder.
+3. Tage hensyn til utilgængelighed og en valgt ugentlig timegrænse.
+4. Vise, hvor butikken mangler bemanding.
+5. Gemme og hente planen lokalt med kontrol af data.
+6. Kopiere en uge og eksportere planen som CSV.
+
+Det er seks foreslåede opgaver. Der er ikke godkendt en AI-vagtfordeler, lønberegning, rigtige medarbejderdata eller en forbindelse til en virksomhed.
+
+## Fabrikken
+
+- GitHub samler opgaver, kommentarer, labels og PR'er i dette ene repo.
+- n8n præciserer, starter og følger arbejdet på en tidsplan.
+- En lokal Python-runner starter Codex i en isoleret Docker-container.
+- Runneren tester selv resultatet, før der afleveres en PR.
+- Brugeren gennemgår koden og prøver resultatet før merge.
+
+[Arkitektur](docs/arkitektur.md) · [Opsætning](docs/opsaetning.md) · [Specifikationsskabelon](templates/specifikation.md) · [Prompt](prompts/refinement.md) · [Kodegenbrug og logbog](docs/logbog.md)
+
+## Lokale kontroller
+
+```sh
+python3 -m unittest discover -s runner -p 'test_*.py'
+node scripts/verify_refinement.mjs
+node scripts/verify_start.mjs
+node scripts/verify_pr_status.mjs
+node scripts/verify_http_workflows.mjs
+```
+
+Når appens første opgave er bygget, køres dens tests med `node --test app/vagtplan/*.test.mjs`. At der endnu ikke er apptests, er ikke et bestået appresultat.
+
+## Eksamensgrundlag
+
+[Opgavebeskrivelsen](https://vogelsang.github.io/AI-Agenter-E2026-public/projects/factory-project.html) tillader egen testcase. Der skal dokumenteres mindst fem rigtige opgaver, og den studerende skal kunne forklare fabrikkens valg og vise sin egen kontrol. Rapporten skrives ud fra de nye faktiske kørsler. Den er ikke lavet endnu.
