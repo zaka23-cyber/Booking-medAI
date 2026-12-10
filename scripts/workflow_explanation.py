@@ -46,9 +46,11 @@ def explain(workflow, phase):
             place(workflow, ['Hvert andet minut'], 245, -250)
             place(workflow, ['Konfiguration','Læs åbne issues','Udvælg kandidater','Læs kommentarer','Vælg én opgave','Skal AI køre?'], 70)
             place(workflow, ['Kontroller før start','Kontroller overtagelse','Sæt Refining','Forbered AI-input','AI præciserer opgaven','Valider AI-forslag'], 620)
+            # AI-noden er bredere end de almindelige noder.
+            place(workflow, ['Valider AI-forslag'], 620, 1290)
             place(workflow, ['Claude Sonnet 4.6'], 820, 860)
             place(workflow, ['Læs opgaven igen','Kontroller opgaven','Ny kommentar?','Skriv AI-forslag','Læs før statusskift','Bevar brugerens valg','Sæt Ready for approval','Afsluttet'], 1160)
-            note(workflow, '1. Find en idé', 'Hver andet minut læses GitHub. Kun ejerens opgaver vælges. Samme input giver ikke et nyt AI-kald.', (-330,-140), 1990, 470)
+            note(workflow, '1. Find en idé', 'Hvert andet minut læses GitHub. Kun ejerens opgaver vælges. Samme input giver ikke et nyt AI-kald.', (-330,-140), 1990, 470)
             note(workflow, '2. Lav et AI-forslag', 'Opgaven sættes i Refining. Claude udfylder skabelonen. Svarets format kontrolleres; AI godkender aldrig opgaven.', (-330,410), 1990, 550, 5)
             note(workflow, '3. Aflever til brugeren', 'Forslaget skrives som kommentar. Ready for approval betyder, at brugeren skal tage stilling. De ekstra læsninger beskytter brugerens statusvalg.', (-330,970), 1990, 420)
         else:
@@ -58,7 +60,7 @@ def explain(workflow, phase):
         note(workflow, '2. Reserver plads', 'Runneren reserveres før statusskift. Er den optaget, slutter kørslen her.', (640,-300), 460, 270)
         note(workflow, '3. Start arbejdet', 'Godkendelsen genlæses, Building sættes, og runneren startes. HTTP-kaldet venter ikke på, at Codex bliver færdig.', (1100,-300), 930, 270, 5)
     elif phase == 'result':
-        note(workflow, '1. Hent et resultat', 'Hver minut spørges runneren. Ingen færdige jobs betyder ingen ændring på GitHub.', (180,-380), 880, 270)
+        note(workflow, '1. Hent et resultat', 'Hvert minut spørges runneren. Ingen færdige jobs betyder ingen ændring på GitHub.', (180,-380), 880, 270)
         note(workflow, '2. Brug resultatets status', 'done → PR og Your QA\n\nquestion → kommentar og Waiting for you\n\nstuck → forklaring og Stuck', (1080,-380), 1060, 270, 5)
         note(workflow, '3. Afslut sikkert', 'Læs brugerens status igen. Bevar brugerens beslutning. Kvitter derefter jobbet, så køen bliver fri. Ingen automatisk merge.', (2160,-380), 1080, 270)
         note(workflow, '4. Et svar genstarter en ventende opgave', 'Kun et nyt svar fra ejeren efter agentens spørgsmål genkøer den allerede godkendte opgave. En ny specifikation kræver stadig brugerens godkendelse.', (180,360), 1660, 430)

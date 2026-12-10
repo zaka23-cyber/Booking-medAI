@@ -1,0 +1,45 @@
+{
+  "issue": "https://github.com/zaka23-cyber/Booking-medAI/issues/2",
+  "pull_request": "https://github.com/zaka23-cyber/Booking-medAI/pull/9",
+  "head_sha": "71f61e43260ee1d364925095d4d62514626b5fb5",
+  "job_id": "1bcb5df8-f464-4c6d-b9bb-f219675e36fd",
+  "started_at": "2026-12-10T17:39:42.597555+00:00",
+  "stopped_at": "2026-12-10T17:41:56.946587+00:00",
+  "execution_mode": "isolated",
+  "verification": {
+    "source_changed": true,
+    "flagged_files": [],
+    "checks": [
+      {
+        "name": "Vagtplan",
+        "exit_code": 0,
+        "test_count": 8
+      },
+      {
+        "name": "Runner",
+        "exit_code": 0,
+        "test_count": 26
+      },
+      {
+        "name": "Workflowkontrakt",
+        "exit_code": 0,
+        "test_count": null
+      }
+    ]
+  },
+  "browser_check": {
+    "performed_by": "Codex, ikke brugerens personlige gennemgang",
+    "date": "2026-12-10",
+    "browser": "Chrome",
+    "checks": [
+      "opret og trim navn",
+      "afvis dublet uden at ændre listen",
+      "omdøb og fjern medarbejder",
+      "uge frem og tilbage",
+      "aktivering med tastatur",
+      "375 x 812 px: dokumentbredde 375 px"
+    ]
+  },
+  "user_review": "Afventer: brugeren har oplyst, at appen endnu ikke er prøvet personligt.",
+  "merged": false
+}

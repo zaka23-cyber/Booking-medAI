@@ -370,7 +370,7 @@
         "jsCode": "const task = $('Vælg én opgave').first().json;\nconst raw = String($input.first().json.text || '').trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '');\nif (raw.length > 16000) throw new Error('AI-svaret er for langt');\nlet spec;\ntry { spec = JSON.parse(raw); } catch { throw new Error('AI-svaret er ikke gyldigt JSON; ingen kommentar eller godkendelse er skrevet'); }\nconst textFields = ['formaal', 'aendring'];\nconst listFields = ['afgraensning', 'afhaengigheder', 'acceptkriterier', 'spoergsmaal', 'testforslag'];\nif (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('AI-svaret skal være et objekt');\nconst allowed = [...textFields, ...listFields];\nif (Object.keys(spec).some(key => !allowed.includes(key))) throw new Error('AI-svaret indeholder ukendte felter');\nfor (const name of textFields) {\n  if (typeof spec[name] !== 'string' || !spec[name].trim() || spec[name].length > 4000) throw new Error('Ugyldigt tekstfelt: ' + name);\n}\nfor (const name of listFields) {\n  if (!Array.isArray(spec[name]) || spec[name].length > 8 || spec[name].some(value => typeof value !== 'string' || !value.trim() || value.length > 1500)) throw new Error('Ugyldig liste: ' + name);\n}\nif (spec.acceptkriterier.length === 0 || spec.testforslag.length === 0) throw new Error('Acceptkriterier og testforslag må ikke være tomme');\nfunction safe(value) { return value.replace(/@/g, '＠').replace(/<!--/g, '&lt;!--'); }\nfunction bullets(values) { return values.length ? values.map(value => '- ' + safe(value)).join('\\n') : '- Ingen angivet.'; }\nconst body = [task.marker, '## Forslag til specifikation',\n  '> AI-forslag til din gennemgang. Opgaven er ikke godkendt, og de foreslåede tests er ikke udført.',\n  '### Formål', safe(spec.formaal), '### Det skal bygges', safe(spec.aendring),\n  '### Afgrænsning', bullets(spec.afgraensning), '### Afhængigheder', bullets(spec.afhaengigheder),\n  '### Acceptkriterier', bullets(spec.acceptkriterier), '### Åbne spørgsmål', bullets(spec.spoergsmaal),\n  '### Forslag til afprøvning', bullets(spec.testforslag),\n  '---', 'Svar i en kommentar for at præcisere forslaget. Kun du godkender en ny specifikation ved at erstatte statuslabelen med `Approved`.',\n].join('\\n\\n');\nreturn [{ json: { ...task, specification: spec, comment_body: body } }];\n"
       },
       "position": [
-        1075,
+        1290,
         620
       ]
     },
@@ -595,7 +595,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## 1. Find en idé\nHver andet minut læses GitHub. Kun ejerens opgaver vælges. Samme input giver ikke et nyt AI-kald.",
+        "content": "## 1. Find en idé\nHvert andet minut læses GitHub. Kun ejerens opgaver vælges. Samme input giver ikke et nyt AI-kald.",
         "width": 1990,
         "height": 470,
         "color": 7

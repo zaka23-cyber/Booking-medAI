@@ -171,7 +171,7 @@
           },
           "conditions": [
             {
-              "id": "0622b8f2-de6d-487f-a4b0-52473afde464",
+              "id": "1ed7f8ed-634b-4d41-9fec-3558a3b74984",
               "leftValue": "={{ $json.skip }}",
               "rightValue": true,
               "operator": {
@@ -205,7 +205,7 @@
           },
           "conditions": [
             {
-              "id": "6c25c2a9-3fdb-457e-b919-82c333b714f1",
+              "id": "df2deb1c-9ec7-4427-9b55-279e3c3ae4a5",
               "leftValue": "={{ $json.status === 'done' }}",
               "rightValue": true,
               "operator": {
@@ -272,7 +272,7 @@
           },
           "conditions": [
             {
-              "id": "400734f7-cc3f-44b4-9835-83a83bd0190a",
+              "id": "2e7581e5-2c9d-4ed0-aa71-c3d46ae0c020",
               "leftValue": "={{ $json.comment_needed }}",
               "rightValue": true,
               "operator": {
@@ -382,7 +382,7 @@
           },
           "conditions": [
             {
-              "id": "ba65de69-566e-4693-8ef2-c968a8fb8d5c",
+              "id": "16d7a902-365a-43a8-b281-cc1c44a12268",
               "leftValue": "={{ $json.write }}",
               "rightValue": true,
               "operator": {
@@ -641,7 +641,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "parameters": {
-        "content": "## 1. Hent et resultat\nHver minut spørges runneren. Ingen færdige jobs betyder ingen ændring på GitHub.",
+        "content": "## 1. Hent et resultat\nHvert minut spørges runneren. Ingen færdige jobs betyder ingen ændring på GitHub.",
         "width": 880,
         "height": 270,
         "color": 7
