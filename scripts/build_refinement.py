@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 import uuid
+from workflow_explanation import explain
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMESPACE = uuid.UUID("342d99be-6887-4e02-98e8-bd55892cae88")
@@ -125,5 +126,6 @@ workflow = {"id": "BookingVagt2026Refine01", "name": "Vagtplan 01 - AI præciser
             "nodes": nodes, "connections": connections, "settings": {"executionOrder": "v1", "executionTimeout": 110},
             "pinData": {}, "tags": []}
 target = ROOT / "workflows/01-ai-praecisering.json"
+explain(workflow, 'refine')
 target.write_text(json.dumps(workflow, indent=2, ensure_ascii=False) + "\n")
-print(f"Bygget {target.name}: {len(nodes)} noder; write_to_github={args.write_to_github}, polling={args.enable_schedule}, upubliceret.")
+print(f"Bygget {target.name}: {len(workflow['nodes'])} noder; write_to_github={args.write_to_github}, polling={args.enable_schedule}, upubliceret.")

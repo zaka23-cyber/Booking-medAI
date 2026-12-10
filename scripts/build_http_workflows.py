@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import uuid
+from workflow_explanation import explain
 
 ROOT = Path(__file__).resolve().parents[1]
 GH = "https://api.github.com/repos/zaka23-cyber/Booking-medAI"
@@ -57,6 +58,7 @@ def triggers(targets):
 def write(filename, workflow_id, name):
     workflow = dict(id=workflow_id,name=name,active=False,nodes=nodes,connections=connections,
                     settings={'executionOrder':'v1','executionTimeout':90},pinData={},tags=[])
+    explain(workflow, 'start' if filename.startswith('02-') else 'result')
     (ROOT / 'workflows' / filename).write_text(json.dumps(workflow,ensure_ascii=False,indent=2)+'\n')
 
 

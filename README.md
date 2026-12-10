@@ -2,7 +2,7 @@
 
 Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcisere den med AI og få Codex til at bygge et forslag til ændringer. Testcasen er en vagtplanlægger til en lille butik.
 
-**Status:** Fabrikkens kode er genbrugt og tilpasset fra den tidligere prototype. Den nye app er ikke bygget endnu. Brugeren har godkendt de seks konkrete specifikationer i issue 2–7. Hvert resultat skal gennemgås af brugeren før merge. Ingen gamle skakkørsler tæller som nye opgaver her.
+**Status:** Den første appdel med medarbejdere og ugevisning er bygget gennem HTTP-runneren i [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9). Den har bestået tests og en browserprøve, men afventer brugerens egen afprøvning og gennemgang før merge. De seks specifikationer i issue 2–7 er godkendt. Resten bygges én ad gangen efter den foregående merge. Ingen gamle skakkørsler tæller som nye opgaver her.
 
 ## Hvad appen skal kunne
 
@@ -23,7 +23,7 @@ De seks konkrete opgaver er godkendt af brugeren. Der er ikke godkendt en AI-vag
 - Runneren tester selv resultatet, før der afleveres en PR.
 - Brugeren gennemgår koden og prøver resultatet før merge.
 
-[Arkitektur](docs/arkitektur.md) · [Opsætning](docs/opsaetning.md) · [Specifikationsskabelon](templates/specifikation.md) · [Prompt](prompts/refinement.md) · [Kodegenbrug og logbog](docs/logbog.md)
+[Forstå hele systemet](docs/forstaa-systemet.md) · [Kravtjek](docs/kravtjek.md) · [Workflows forklaret enkelt](docs/workflows-forklaret.md) · [Arkitektur](docs/arkitektur.md) · [Opsætning](docs/opsaetning.md) · [Specifikationsskabelon](templates/specifikation.md) · [Prompt](prompts/refinement.md) · [Kodegenbrug og logbog](docs/logbog.md)
 
 ## Lokale kontroller
 
@@ -35,7 +35,7 @@ node scripts/verify_pr_status.mjs
 node scripts/verify_http_workflows.mjs
 ```
 
-Når appens første opgave er bygget, køres dens tests med `node --test app/vagtplan/*.test.mjs`. At der endnu ikke er apptests, er ikke et bestået appresultat.
+På en branch med appen køres dens tests med `node --test app/vagtplan/*.test.mjs`. Se [første faktiske kørsel](docs/evidence/01-medarbejdere-uge.json) for runnerens testresultat og den efterfølgende browserprøve. Grønne tests erstatter ikke brugerens gennemgang.
 
 ## Eksamensgrundlag
 

@@ -4,6 +4,7 @@
 import json
 from pathlib import Path
 import uuid
+from workflow_explanation import explain
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMESPACE = uuid.UUID("6548fd2b-6e4d-4847-b6ab-331d177f5808")
@@ -83,5 +84,6 @@ workflow = {
     "pinData": {}, "tags": [],
 }
 target = ROOT / "workflows/03-pr-status.json"
+explain(workflow, 'pr')
 target.write_text(json.dumps(workflow, indent=2, ensure_ascii=False) + "\n")
 print(f"Bygget {target.name} med {len(nodes)} noder. Workflowet er upubliceret.")

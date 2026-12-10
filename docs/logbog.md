@@ -21,3 +21,17 @@ De fire nye workflows er importeret upubliceret. Den nye runner svarer på port 
 En modelprøve i det nye image og netværk gav VAGTPLAN_READY uden værktøjsbrug eller diff. En midlertidig importfil kunne først ikke læses af n8n-brugeren i containeren. Ejerskabet på kun den fil blev rettet; Header Auth-importen og de fire workflowimporter lykkedes derefter. Den midlertidige credentialfil i containeren blev fjernet.
 
 GitHub-nøglens nuværende rettigheder er læst i browseren: kun det gamle repo, Metadata read og Issues read/write. Tilføjelse af kun Booking-medAI er klargjort, men ingen adgang er ændret uden brugerens særskilte bekræftelse.
+
+## 10. december: adgang bekræftet og første rigtige opgave startet
+
+Brugeren gav derefter den særskilte tilladelse: Ja – tilføj kun Booking-medAI. I GitHubs eksisterende nøgle blev kun dette repo tilføjet, med samme Issues read/write og Metadata read samt uændret udløb. GitHub viste, at opdateringen var gemt. Ingen tokenværdi blev læst eller regenereret.
+
+Den nye n8n-skriveprøve gav HTTP 201 og en kommentar på opsætningsissue 1. Factory 01 præciserede derefter issue 2 med et rigtigt modelkald og satte Ready for approval. Den allerede godkendte konkrete opgave blev frigivet som Approved. De fire tidsplaner blev publiceret, og runneren startede issue 2 automatisk kl. 17:39:42 UTC. Resultat og brugerens senere gennemgang dokumenteres, når de er udført.
+
+Brugeren bad samtidig om workflows, der er lette at forklare. De fire visninger fik A–D-navne og forklarende felter. Skriveversionens tre konstante valg om forhåndsvisning blev fjernet; ejerfilter, gentagelsesbeskyttelse, JSON-kontrol og genlæsning før statusskrivning blev bevaret. Generatorens preview-version blev bevaret. Prøver af alle tre generatorvarianter og forbindelserne i de øvrige workflows bestod sammen med de eksisterende adfærdskontroller. Dette er manuel opsætning under issue 1, ikke en ekstra appopgave.
+
+## Første appresultat til gennemgang
+
+Issue 2 sluttede med done og blev automatisk afleveret som PR 9 af resultatworkflowet. Den isolerede kontrol fandt kildekodeændringer, ingen ændrede eksisterende tests eller .github-filer og beståede kontroller: 8 apptests, 26 runnertests og workflowkontrakten. En efterfølgende Chrome-prøve kontrollerede medarbejderhandlinger, fejl ved dublet, ugevalg, tastaturaktivering og 375 px uden vandret scroll. Det er Codex' kontrol, ikke brugerens personlige gennemgang. Brugeren har udtrykkeligt oplyst, at appen endnu ikke er prøvet. PR 9 merges ikke, og næste kodeopgave frigives ikke før brugerens gennemgang.
+
+De fire A–D-workflows blev derefter importeret og publiceret i den eksisterende n8n. Der var ingen aktive kørsler før den korte genstart. Alle fire visninger blev kontrolleret i den allerede indloggede n8n-session. En overlapning ved AI-noden blev fundet i visningen, rettet i generatoren og genimporteret; den sidste visning har plads mellem AI og validering. Der er skrevet en kort guide i docs/workflows-forklaret.md. PR 8 samler ændringen og afventer brugerens gennemgang.
