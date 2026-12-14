@@ -9,3 +9,7 @@ Kun ejerens godkendte issues kan bygges, og én reservation eller et ubehandlet 
 Runneren kræver kodeændring og kører faste tests i en ny container uden netværk. Ændringer af eksisterende tests eller .github bliver Flagged. Runneren kan pushe og oprette PR, men har ingen automatisk merge. Brugeren gennemgår resultatet før merge.
 
 Lokale kontroller: python3 -m unittest discover -s runner -p 'test_*.py' og node scripts/verify_http_workflows.mjs. Fixtures tæller ikke som rigtige agentopgaver. Appens testkommando kræver faktiske tests; et tomt testresultat er ikke succes.
+
+Filbegrænsningen er beskrevet i [filgraenser.md](../docs/filgraenser.md). Tilladelser ligger i config/task-permissions.json, indlæses af den betroede runner og kan ikke udvides af opgavetekst eller agentoutput. /health skal vise file_scope_enforced: true. En gammel tjeneste skal stoppes, mens den er ledig, før den nye version startes. Brug samme private tilstand og nøgle i hovedcheckouts .local/runner; nøglen skal ikke genskabes.
+
+Kør python3 scripts/verify_file_scope.py for de faktiske Docker-prøver af skrivebeskyttelse, godkendt aflevering og afviste links. Det er kontrollerede prøver uden modelkald og tæller ikke som nye appopgaver.

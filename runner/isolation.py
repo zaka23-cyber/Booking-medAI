@@ -7,6 +7,7 @@ import shutil
 import stat
 import subprocess
 import time
+import file_scope
 
 IMAGE="booking-medai-codex:0.174.0-alpha.17"
 NETWORK="booking-vagt-agents-internal"
@@ -46,13 +47,13 @@ def copy_workspace(source,target):
     return command(['git','rev-parse','HEAD'],target)
 
 
-def base_args(name,workspace,network):
+def base_args(name,workspace,network,read_only_workspace=False):
     return ['docker','run','--rm','--interactive','--name',name,'--label','factory.project='+PROJECT,
             '--network',network,'--read-only','--cap-drop=ALL','--security-opt=no-new-privileges',
             '--pids-limit','192','--memory','1g','--cpus','2','--user',f'{os.getuid()}:{os.getgid()}',
             '--tmpfs','/tmp:rw,nosuid,size=256m,mode=1777','-e','HOME=/tmp/agent-home',
             '-e','HTTP_PROXY=','-e','HTTPS_PROXY=','-e','ALL_PROXY=','-e','http_proxy=','-e','https_proxy=','-e','all_proxy=',
-            '--mount',f'type=bind,source={workspace},target=/workspace']
+            '--mount',f'type=bind,source={workspace},target=/workspace'+(',readonly' if read_only_workspace else '')]
 
 
 def cleanup_container(folder):
@@ -82,24 +83,33 @@ def regular_output(path):
     return path.read_text()
 
 
-def run_agent(root,worktree,folder,job,deadline,prompt,execute):
+def run_agent(root,worktree,folder,job,deadline,prompt,execute,allowed_paths):
     workspace=folder/'workspace';control=folder/'control';output=folder/'container-output'
-    baseline=copy_workspace(worktree,workspace)
+    copy_workspace(worktree,workspace)
+    # Denne kopi og dens .git kommer aldrig ind i agentcontaineren.
+    trusted=folder/'trusted-workspace'
+    copy_workspace(worktree,trusted)
     control.mkdir(mode=0o700);output.mkdir(mode=0o700)
-    (control/'baseline').write_text(baseline)
     shutil.copyfile(root/'config/agent-result.schema.json',control/'schema.json')
-    args=base_args('factory-agent-'+job['job_id'],workspace,NETWORK)
+    shutil.copyfile(root/'runner/container/agent.sh',control/'agent.sh')
+    (control/'allowed-paths.json').write_text(json.dumps(list(allowed_paths)))
+    args=base_args('factory-agent-'+job['job_id'],workspace,NETWORK,read_only_workspace=True)
+    for source,target in file_scope.writable_mounts(workspace,allowed_paths):
+        args+=['--mount',f'type=bind,source={source},target={target}']
     args+=['--dns','127.0.0.1','--mount',f'type=bind,source={control},target=/control,readonly',
-           '--mount',f'type=bind,source={output},target=/output',IMAGE]
+           '--mount',f'type=bind,source={output},target=/output','--entrypoint','/bin/sh',IMAGE,'/control/agent.sh']
     code=container_process(args,worktree,folder,folder,deadline,execute,prompt)
     if code:raise ValueError('Den isolerede kodeagent afsluttede med fejl. Se privat log.')
     result=json.loads(regular_output(output/'result.json'))
-    patch=regular_output(output/'change.patch')
+    patch,changed=file_scope.collect_patch(workspace,trusted,allowed_paths)
+    result['files_changed']=changed
     if patch:
-        subprocess.run(['git','apply','--binary','--allow-empty','-'],cwd=worktree,input=patch,text=True,
+        subprocess.run(['git','apply','--check','--index','--binary','-'],cwd=worktree,input=patch,
+                       stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30)
+        subprocess.run(['git','apply','--index','--binary','--allow-empty','-'],cwd=worktree,input=patch,
                        stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30)
     (folder/'result.json').write_text(json.dumps(result,ensure_ascii=False))
-    return result,workspace
+    return result,trusted
 
 
 def verify(worktree,workspace,folder,job,deadline,execute,checks):
@@ -109,7 +119,7 @@ def verify(worktree,workspace,folder,job,deadline,execute,checks):
         relative=Path(check['cwd'])
         if relative.is_absolute() or '..' in relative.parts or not (workspace/relative).is_dir():
             raise ValueError('Ugyldig testmappe i den betroede runner-konfiguration.')
-        args=base_args(f"factory-test-{job['job_id']}-{index}",workspace,'none')
+        args=base_args(f"factory-test-{job['job_id']}-{index}",workspace,'none',read_only_workspace=True)
         args+=['--workdir','/workspace/'+str(relative),'--entrypoint',check['argv'][0],IMAGE,*check['argv'][1:]]
         code=container_process(args,worktree,folder,log,deadline,execute)
         text=(log/'stdout.txt').read_text()+'\n'+(log/'stderr.txt').read_text()

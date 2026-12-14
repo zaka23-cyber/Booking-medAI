@@ -13,11 +13,4 @@ codex exec --ignore-user-config --ephemeral --color never --sandbox danger-full-
   -c 'model_providers.factory.requires_openai_auth=false' \
   -c 'model="gpt-6.2-sol"' \
   --output-schema /control/schema.json --output-last-message /output/result.json -C /workspace -
-agent_status=$?
-set -e
-if [ "$agent_status" -eq 0 ]; then
-  git -c safe.directory=/workspace add --all
-  baseline=$(cat /control/baseline)
-  git -c safe.directory=/workspace diff --cached --binary "$baseline" > /output/change.patch
-fi
-exit "$agent_status"
+exit $?

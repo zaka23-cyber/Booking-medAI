@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "issues": {
+    "2": ["app/vagtplan/**", "app/README.md"],
+    "3": ["app/vagtplan/**", "app/README.md"],
+    "4": ["app/vagtplan/**", "app/README.md"],
+    "5": ["app/vagtplan/**", "app/README.md"],
+    "6": ["app/vagtplan/**", "app/README.md"],
+    "7": ["app/vagtplan/**", "app/README.md"]
+  }
+}

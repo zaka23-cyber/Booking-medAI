@@ -37,7 +37,7 @@ def main():
         with urllib.request.urlopen("http://127.0.0.1:8767/health", timeout=2) as response:
             existing = json.load(response)
             if existing.get("service") == "factory-basic-b":
-                if existing.get('mode') != expected_mode or existing.get('base_ref') != args.base_ref:
+                if existing.get('mode') != expected_mode or existing.get('base_ref') != args.base_ref or not existing.get('file_scope_enforced'):
                     raise SystemExit('Runneren bruger en anden opsætning. Stop den ledige tjeneste før genstart; se /health og runner/README.md.')
                 print("HTTP-runneren kører allerede på 127.0.0.1:8767.")
                 return
