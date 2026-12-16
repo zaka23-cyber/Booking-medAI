@@ -36,11 +36,24 @@
     "app/vagtplan/staffing.test.mjs",
     "app/vagtplan/style.css"
   ],
-  "merged": false,
+  "merged": true,
   "user_review": {
-    "checks": [],
-    "diff_review": "Afventer brugerens egen gennemgang.",
-    "merge_approved": false
+    "date": "2026-12-16",
+    "checks": [
+      {
+        "action": "Opret Mias klargjorte mandagsvagt 08:00–12:00 med bemandingsmål 1",
+        "result": "12:00–20:00: mangler 1 medarbejder",
+        "assistance": "Codex oprettede Mia og klargjorde vagtfelterne. Brugeren klikkede Opret vagt og læste resultatet."
+      },
+      {
+        "action": "Skift mandagens bemandingsmål til 0",
+        "result": "Ingen mangler"
+      }
+    ],
+    "diff_review": "Brugeren bekræftede i chatten, at PR 14 var gennemgået.",
+    "merge_approved": true,
+    "source": "Brugerens egen afprøvning og konkrete godkendelse i chatten",
+    "user_reply": "ja bro den viser 12:00–20:00: mangler 1 medarbejder, og ved mål 0 står der Ingen mangler. jeg har gennemgået PR 14 og godkender merge, lad os gå videre med gem og hent"
   },
   "browser_check": {
     "performed_by": "Codex, ikke brugerens personlige gennemgang",
@@ -56,5 +69,6 @@
       "Næste uge har standardmål 1 og ingen vagter; tilbagegang bevarer den første uges mål 2 og vagter.",
       "Genindlæsning nulstiller testdata og mål; gem/hent er endnu ikke bygget."
     ]
-  }
+  },
+  "merge_commit_sha": "bfa5ef9e764700c3525b7509ddd01abdd0e96526"
 }

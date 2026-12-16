@@ -1,0 +1,57 @@
+{
+  "job_id": "f44ea204-2811-479f-9059-e9cded7aa5c0",
+  "started_at": "2026-12-16T19:21:42.747735+00:00",
+  "stopped_at": "2026-12-16T19:23:40.930655+00:00",
+  "state": "done",
+  "acknowledged": true,
+  "issue": "https://github.com/zaka23-cyber/Booking-medAI/issues/6",
+  "pull_request": "https://github.com/zaka23-cyber/Booking-medAI/pull/15",
+  "head_sha": "4b0d11aa5a8eafc050972b097d2576becbb51231",
+  "execution_mode": "isolated",
+  "base_merge": "bfa5ef9e764700c3525b7509ddd01abdd0e96526",
+  "verification": {
+    "source_changed": true,
+    "flagged_files": [],
+    "checks": [
+      {
+        "name": "Vagtplan",
+        "exit_code": 0,
+        "test_count": 43
+      },
+      {
+        "name": "Runner",
+        "exit_code": 0,
+        "test_count": 26
+      },
+      {
+        "name": "Workflowkontrakt",
+        "exit_code": 0,
+        "test_count": null
+      }
+    ]
+  },
+  "files_changed": [
+    "app/README.md",
+    "app/vagtplan/index.html",
+    "app/vagtplan/main.mjs",
+    "app/vagtplan/shifts.mjs",
+    "app/vagtplan/storage.mjs",
+    "app/vagtplan/storage.test.mjs"
+  ],
+  "user_review": {
+    "checks": [],
+    "diff_review": "Afventer brugerens egen gennemgang.",
+    "merge_approved": false
+  },
+  "merged": false,
+  "browser_check": {
+    "performed_by": "Codex",
+    "date": "2026-12-16",
+    "checks": [
+      "Med en åben plan og før første gemning viste Hent gemt plan beskeden Der er ingen gemt plan. Medarbejderen blev bevaret.",
+      "To fiktive medarbejdere, mandagsvagt, 8 timers grænse, utilgængelighed 13:00–14:00 og mål 2 blev gemt i ugen 21.–27. december.",
+      "Efter genindlæsning viste Hent gemt plan samme uge og data. Appen viste 4 af 8 timer samt de forventede bemandingsmangler.",
+      "Et forsøg på en vagt i den gendannede utilgængelighed blev afvist. Timetallet forblev 4 af 8."
+    ]
+  }
+}

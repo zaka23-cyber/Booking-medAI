@@ -71,3 +71,15 @@ Efter de otte personlige appprøver bekræftede brugeren sin egen gennemgang af 
 Job 49b0ab9c-2a76-4f5f-a5a8-e6e2cc6bd264 sluttede med done kl. 17:24:10 UTC efter cirka 1 minut og 28 sekunder. n8n åbnede PR 14 kl. 17:24:15 UTC. Den er bygget fra merge af PR 13. Runneren bestod 23 apptests, 26 runnertests og workflowkontrakten. De fire ændrede filer ligger i app/vagtplan; ingen eksisterende testfiler eller .github blev ændret. Agenten kunne ikke oprette en Git-branch i sin skrivebeskyttede projektkopi. Runneren oprettede og afleverede korrekt branch issue-5; forsøget gav ingen udvidet adgang.
 
 Codex gennemgik de fire filer og prøvede en tom uge, mål 0, to samtidige medarbejdere, tilstødende vagter, ændring og sletning af en vagt samt ugevalg. Visningen blev opdateret med det forventede antal manglende medarbejdere og sammenhængende tidsrum. Browserprøverne er Codex' kontrol. Brugerens egne prøver og gennemgang af PR 14 mangler; issue 6 frigives ikke før konkret godkendelse og merge. Se docs/evidence/04-bemanding.json.
+
+## Merge af PR 14 og frigivelse af gem/hent, 16. december 2026
+
+Codex klargjorde Mias mandagsvagt 08:00–12:00. Brugeren oprettede den og bekræftede, at appen viste mangel på én medarbejder fra 12:00 til 20:00. Da brugeren satte målet til 0, stod der Ingen mangler. Brugeren gennemgik PR 14 og godkendte merge udtrykkeligt. PR 14 blev merged i bfa5ef9e764700c3525b7509ddd01abdd0e96526. Derefter blev den tidligere godkendte specifikation for gem og hent i issue 6 frigivet.
+
+Job f44ea204-2811-479f-9059-e9cded7aa5c0 startede via n8n kl. 19:21:42 UTC fra hovedversionen efter PR 14.
+
+## Gem og hent afleveret som PR 15, 16. december 2026
+
+Job f44ea204-2811-479f-9059-e9cded7aa5c0 sluttede kl. 19:23:40 UTC efter cirka 1 minut og 58 sekunder. n8n åbnede PR 15 på branch issue-6. Runneren bestod 43 apptests, 26 runnertests og workflowkontrakten. De seks ændrede filer ligger i det godkendte område.
+
+Codex afprøvede gemning og hentning i browseren. Efter genindlæsning kom den valgte uge, to fiktive medarbejdere, vagt, grænse, mål og utilgængelighed tilbage. Appen viste det forventede timetal og bemandingshuller. En vagt i det gendannede utilgængelige tidsrum blev afvist. Se docs/evidence/05-gem-og-hent.json. Det er fabrikkens femte gennemførte appjob med PR. Brugerens prøve og gennemgang afventer før merge.
