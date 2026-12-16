@@ -2,7 +2,7 @@
 
 Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcisere den med AI og få Codex til at bygge et forslag til ændringer. Testcasen er en vagtplanlægger til en lille butik.
 
-**Status:** Brugeren har afprøvet og gennemgået de første fire appopgaver. [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9), [PR 12](https://github.com/zaka23-cyber/Booking-medAI/pull/12), [PR 13](https://github.com/zaka23-cyber/Booking-medAI/pull/13) og [PR 14](https://github.com/zaka23-cyber/Booking-medAI/pull/14) er merged efter brugerens konkrete godkendelser. Fabrikken afleverede den femte appopgave, gem og hent, i [PR 15](https://github.com/zaka23-cyber/Booking-medAI/pull/15). Brugerens afprøvning og gennemgang af PR 15 afventer. Den sidste godkendte appopgave er kopiering af uge og CSV.
+**Status:** De fem første appopgaver er afprøvet af brugeren og merged med konkrete godkendelser. Resultaterne findes i [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9), [PR 12](https://github.com/zaka23-cyber/Booking-medAI/pull/12), [PR 13](https://github.com/zaka23-cyber/Booking-medAI/pull/13), [PR 14](https://github.com/zaka23-cyber/Booking-medAI/pull/14) og [PR 15](https://github.com/zaka23-cyber/Booking-medAI/pull/15). Fabrikken afleverede den sjette appopgave om kopiering af uge og CSV i [PR 16](https://github.com/zaka23-cyber/Booking-medAI/pull/16). Brugerens afprøvning og godkendelse af PR 16 afventer.
 
 ## Hvad appen skal kunne
 

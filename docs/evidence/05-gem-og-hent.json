@@ -39,11 +39,40 @@
     "app/vagtplan/storage.test.mjs"
   ],
   "user_review": {
-    "checks": [],
-    "diff_review": "Afventer brugerens egen gennemgang.",
-    "merge_approved": false
+    "date": "2026-12-16",
+    "issue": 6,
+    "pull_request": 15,
+    "head_sha": "4b0d11aa5a8eafc050972b097d2576becbb51231",
+    "app_url": "http://127.0.0.1:8085/",
+    "checks": [
+      {
+        "action": "Gem plan",
+        "result": "Planen er gemt.",
+        "source": "Brugeren bekræftede selv klik på Gem plan. Beskeden blev observeret i fanen."
+      },
+      {
+        "action": "Hent gemt plan",
+        "result": "Den gemte plan er hentet. Ugen 21.–27. december viste Mia mandag 08:00–12:00 og 4 af 8 timer.",
+        "source": "Brugerens skærmbillede og live kontrol af den åbne fane efter brugerens afprøvning."
+      }
+    ],
+    "diff_review": "Codex gennemgik de seks filer på brugerens anmodning. Brugeren afprøvede gem og hent og godkendte merge af PR 15.",
+    "merge_approved": true,
+    "assistance": "Codex gjorde den åbne prøveplan klar med Mia 08:00–12:00, 8 timers grænse, utilgængelighed og bemandingsmål 2 i ugen 21.–27. december. Den tidligere gemte kontrolplan havde navnet Test Ada. Brugerens egen prøve starter ved Gem plan.",
+    "technical_review": {
+      "reviewer": "Codex",
+      "head_sha": "4b0d11aa5a8eafc050972b097d2576becbb51231",
+      "result": "Gennemgået alle seks ændrede filer mod issue 6. Den gemte plan valideres før den åbne plan erstattes. Runnerens 43 apptests, 26 runnertests og workflowkontrol bestod. Appprøven gendannede den forventede plan. Codex anbefaler merge."
+    },
+    "merge_commit_sha": "3a08d773a3da85da98ac2e3de88979d4fa96412b",
+    "approval": {
+      "date": "2026-12-16",
+      "source": "Brugerens besked i chatten",
+      "user_reply": "ja bro jeg godkender merge af PR 15, lad os gå videre med kopiering af uge og CSV",
+      "head_sha": "4b0d11aa5a8eafc050972b097d2576becbb51231"
+    }
   },
-  "merged": false,
+  "merged": true,
   "browser_check": {
     "performed_by": "Codex",
     "date": "2026-12-16",
@@ -53,5 +82,6 @@
       "Efter genindlæsning viste Hent gemt plan samme uge og data. Appen viste 4 af 8 timer samt de forventede bemandingsmangler.",
       "Et forsøg på en vagt i den gendannede utilgængelighed blev afvist. Timetallet forblev 4 af 8."
     ]
-  }
+  },
+  "merge_commit_sha": "3a08d773a3da85da98ac2e3de88979d4fa96412b"
 }

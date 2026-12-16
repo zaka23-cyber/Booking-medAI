@@ -1,0 +1,56 @@
+{
+  "job_id": "72428b21-3f88-4a9b-8995-674bddc5b4a5",
+  "started_at": "2026-12-16T19:43:42.934842+00:00",
+  "stopped_at": "2026-12-16T19:45:23.471968+00:00",
+  "state": "done",
+  "acknowledged": true,
+  "issue": "https://github.com/zaka23-cyber/Booking-medAI/issues/7",
+  "pull_request": "https://github.com/zaka23-cyber/Booking-medAI/pull/16",
+  "head_sha": "28d22f21d1ad0d5bdf43263edb5dcb1206b7ff4f",
+  "base_merge": "3a08d773a3da85da98ac2e3de88979d4fa96412b",
+  "execution_mode": "isolated",
+  "verification": {
+    "source_changed": true,
+    "flagged_files": [],
+    "checks": [
+      {
+        "name": "Vagtplan",
+        "exit_code": 0,
+        "test_count": 48
+      },
+      {
+        "name": "Runner",
+        "exit_code": 0,
+        "test_count": 26
+      },
+      {
+        "name": "Workflowkontrakt",
+        "exit_code": 0,
+        "test_count": null
+      }
+    ]
+  },
+  "files_changed": [
+    "app/vagtplan/README.md",
+    "app/vagtplan/csv.mjs",
+    "app/vagtplan/index.html",
+    "app/vagtplan/main.mjs",
+    "app/vagtplan/shifts.mjs",
+    "app/vagtplan/week-actions.test.mjs"
+  ],
+  "browser_check": {
+    "performed_by": "Codex",
+    "date": "2026-12-16",
+    "checks": [
+      "Forsøgte at kopiere kildeugen 28. december–3. januar til ugen 4.–10. januar. En eksisterende søndagsvagt overlappede. Appen afviste hele kopieringen og målugen beholdt kun sine to oprindelige vagter.",
+      "Efter at den fiktive konfliktvagt var fjernet, kopierede appen begge vagter til mandag 4. januar og søndag 10. januar. Den anden medarbejders vagt i målugen blev bevaret.",
+      "Eksportknappen hentede vagtplan-2027-01-04.csv. Filen havde fem kolonner, tre vagter fra målugen, UTF-8, semikolon og decimalkomma. Citater og semikolon i et fiktivt navn blev læst korrekt. Navnet blev eksporteret som tekst."
+    ]
+  },
+  "user_review": {
+    "checks": [],
+    "diff_review": "Afventer brugerens egen gennemgang og godkendelse.",
+    "merge_approved": false
+  },
+  "merged": false
+}

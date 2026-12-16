@@ -83,3 +83,17 @@ Job f44ea204-2811-479f-9059-e9cded7aa5c0 startede via n8n kl. 19:21:42 UTC fra h
 Job f44ea204-2811-479f-9059-e9cded7aa5c0 sluttede kl. 19:23:40 UTC efter cirka 1 minut og 58 sekunder. n8n åbnede PR 15 på branch issue-6. Runneren bestod 43 apptests, 26 runnertests og workflowkontrakten. De seks ændrede filer ligger i det godkendte område.
 
 Codex afprøvede gemning og hentning i browseren. Efter genindlæsning kom den valgte uge, to fiktive medarbejdere, vagt, grænse, mål og utilgængelighed tilbage. Appen viste det forventede timetal og bemandingshuller. En vagt i det gendannede utilgængelige tidsrum blev afvist. Se docs/evidence/05-gem-og-hent.json. Det er fabrikkens femte gennemførte appjob med PR. Brugerens prøve og gennemgang afventer før merge.
+
+## Merge af PR 15 og frigivelse af kopiering og CSV, 16. december 2026
+
+Brugeren gemte planen og hentede den i prøveappen. Ugen 21.–27. december kom tilbage med Mia mandag 08:00–12:00 og 4 af 8 timer. På brugerens anmodning gennemgik Codex de seks ændrede filer. Brugeren godkendte derefter merge af PR 15 i chatten. PR 15 blev merged i 3a08d773a3da85da98ac2e3de88979d4fa96412b. Derefter blev den godkendte specifikation i issue 7 frigivet.
+
+Job 72428b21-3f88-4a9b-8995-674bddc5b4a5 startede via n8n kl. 19:43:42 UTC fra hovedversionen efter PR 15.
+
+## Kopiering og CSV afleveret som PR 16, 16. december 2026
+
+Job 72428b21-3f88-4a9b-8995-674bddc5b4a5 sluttede kl. 19:45:23 UTC efter cirka 1 minut og 41 sekunder. n8n åbnede PR 16 kl. 19:46:16 UTC. Runneren bestod 48 apptests, 26 runnertests og workflowkontrollen. De seks ændrede filer ligger i app/vagtplan.
+
+Codex afprøvede en ugekopi hen over nytår. En konflikt på søndagen afviste hele kopieringen. Efter fjernelse af konflikten kom begge vagter ind på de tilsvarende ugedage, og en eksisterende vagt blev bevaret. CSV-filen blev downloadet og læst med semikolon som skilletegn. De tre vagter, danske tegn, citater og decimalkomma kom med. Det fiktive navn med formelpræfiks blev gemt som tekst. Brugerens egen prøve og godkendelse af PR 16 afventer. Se docs/evidence/06-kopi-og-csv.json.
+
+Den lokale samlede prøveversion 66c66d5 forener appen med workflowændringer og filbegrænsning. Her bestod 48 apptests, 37 runnertests i Docker og workflowkontrollerne. Prøven dokumenterer, at delene kan samles. Den tæller ikke som et nyt agentjob.
