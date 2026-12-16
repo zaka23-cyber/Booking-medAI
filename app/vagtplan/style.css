@@ -61,7 +61,7 @@ button:hover {
 
 .days {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: 0.5rem;
 }
 
@@ -79,6 +79,11 @@ button:hover {
 
 .days time {
   display: block;
+  margin-bottom: 0.5rem;
+}
+
+.staffing-gaps {
+  padding-inline-start: 1.25rem;
 }
 
 #employees li {

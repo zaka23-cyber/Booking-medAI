@@ -39,6 +39,32 @@ function timeInMinutes(time) {
   return hours * 60 + minutes;
 }
 
+function formatTime(minutes) {
+  const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
+  return `${hours}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+export function staffingGaps(dayShifts, target = 1) {
+  const gaps = [];
+  if (target === 0) return gaps;
+
+  for (let minute = 8 * 60; minute < 20 * 60; minute += 15) {
+    const start = formatTime(minute);
+    const end = formatTime(minute + 15);
+    const actual = dayShifts.filter(shift => shift.start <= start && start < shift.end).length;
+    const missing = target - actual;
+    if (missing <= 0) continue;
+
+    const previous = gaps.at(-1);
+    if (previous?.end === start && previous.missing === missing) {
+      previous.end = end;
+    } else {
+      gaps.push({ start, end, missing });
+    }
+  }
+  return gaps;
+}
+
 function duration({ start, end }) {
   return timeInMinutes(end) - timeInMinutes(start);
 }

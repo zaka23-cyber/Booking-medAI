@@ -2,7 +2,7 @@ import { addDays, getMonday, getWeekDates } from './dates.mjs';
 import { addEmployee, removeEmployee, renameEmployee, setWeeklyLimit } from './employees.mjs';
 import {
   addShift, addUnavailable, dateKey, getWeekShifts, plannedMinutes,
-  removeShift, removeUnavailable, updateShift, weeklyLimit,
+  removeShift, removeUnavailable, staffingGaps, updateShift, weeklyLimit,
 } from './shifts.mjs';
 
 const daysList = document.querySelector('#days');
@@ -45,6 +45,7 @@ let nextShiftId = 1;
 let editingShiftId = null;
 let unavailable = [];
 let nextUnavailableId = 1;
+const staffingTargets = new Map();
 
 const hoursFormat = new Intl.NumberFormat('da-DK');
 
@@ -123,6 +124,50 @@ function renderHours() {
   }
 }
 
+function renderStaffing(date, dayShifts) {
+  const section = document.createElement('div');
+  const label = document.createElement('label');
+  const select = document.createElement('select');
+  select.id = `staffing-target-${date}`;
+  label.htmlFor = select.id;
+  label.textContent = 'Bemandingsmål';
+  select.setAttribute('aria-label', `Bemandingsmål for ${dateFormat.format(new Date(`${date}T12:00:00`))}`);
+  for (let target = 0; target <= 5; target += 1) {
+    select.add(new Option(String(target), target));
+  }
+  select.value = String(staffingTargets.get(date) ?? 1);
+
+  const result = document.createElement('div');
+  result.setAttribute('aria-live', 'polite');
+  function updateGaps() {
+    const gaps = staffingGaps(dayShifts, Number(select.value));
+    if (gaps.length === 0) {
+      const message = document.createElement('p');
+      message.textContent = 'Ingen mangler';
+      result.replaceChildren(message);
+      return;
+    }
+
+    const list = document.createElement('ul');
+    list.className = 'staffing-gaps';
+    for (const { start, end, missing } of gaps) {
+      const item = document.createElement('li');
+      const noun = missing === 1 ? 'medarbejder' : 'medarbejdere';
+      item.textContent = `${start}–${end}: mangler ${missing} ${noun}`;
+      list.append(item);
+    }
+    result.replaceChildren(list);
+  }
+
+  select.addEventListener('change', () => {
+    staffingTargets.set(date, Number(select.value));
+    updateGaps();
+  });
+  updateGaps();
+  section.append(label, select, result);
+  return section;
+}
+
 function renderWeek() {
   const dates = getWeekDates(monday);
   const weekShifts = getWeekShifts(shifts, monday);
@@ -136,6 +181,7 @@ function renderWeek() {
     item.append(weekdayFormat.format(date), time);
     const dayShifts = weekShifts.filter(shift => shift.date === time.dateTime);
     const dayUnavailable = weekUnavailable.filter(interval => interval.date === time.dateTime);
+    item.append(renderStaffing(time.dateTime, dayShifts));
     if (dayShifts.length || dayUnavailable.length) {
       dayShifts.sort((first, second) => first.start.localeCompare(second.start));
       const list = document.createElement('ul');
