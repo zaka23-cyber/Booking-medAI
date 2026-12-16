@@ -2,7 +2,7 @@
 
 Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcisere den med AI og få Codex til at bygge et forslag til ændringer. Testcasen er en vagtplanlægger til en lille butik.
 
-**Status:** Den første appdel med medarbejdere og ugevisning er bygget gennem HTTP-runneren i [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9). Den bestod tests, og brugeren afprøvede fem funktioner, gennemgik ændringerne og godkendte merge den 16. december 2026. PR 9 er merged. Anden appdel med vagter og overlapkontrol er bygget i [PR 12](https://github.com/zaka23-cyber/Booking-medAI/pull/12) og er personligt afprøvet af brugeren med seks prøver. Brugerens diffgennemgang og godkendelse af PR 12 afventer. De seks specifikationer i issue 2–7 er godkendt. Resten bygges én ad gangen efter den foregående merge. Ingen gamle skakkørsler tæller som nye opgaver her.
+**Status:** De to første appopgaver er personligt afprøvet og gennemgået af brugeren. [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9) og [PR 12](https://github.com/zaka23-cyber/Booking-medAI/pull/12) er merged. Tredje appdel, tilgængelighed og ugentlige timer, er bygget i [PR 13](https://github.com/zaka23-cyber/Booking-medAI/pull/13) og afventer brugerens egen afprøvning og gennemgang. De seks specifikationer i issue 2–7 er godkendt og køres én ad gangen efter den foregående merge. Gamle skakkørsler tæller ikke med.
 
 ## Hvad appen skal kunne
 

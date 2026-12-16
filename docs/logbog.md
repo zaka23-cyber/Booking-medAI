@@ -49,3 +49,11 @@ Efter gatewayens genstart byggede job b6e086e2-92c7-4ac3-8c3d-550be2263bb0 opgav
 ## Brugerens seks prøver af opgave 3, 16. december 2026
 
 Brugeren bekræftede i chatten: en overlappende vagt til Ali blev afvist; en tilstødende vagt 12:00–16:00 blev oprettet; første vagt kunne rettes til 08:15–12:00 uden fejl; Ali kunne ikke fjernes med vagter; efter sletning af Alis to vagter kunne Ali fjernes, mens Mia og hendes vagt blev bevaret; uge frem skjulte Mias vagt, og uge tilbage viste den igen med Mia på listen. Det er brugerens egne afprøvninger. Diffgennemgang og konkret mergegodkendelse af PR 12 afventer stadig.
+
+## Merge af PR 12 og frigivelse af opgave 4, 16. december 2026
+
+Efter de seks personlige appprøver har brugeren gennemgået PR 12 og udtrykkeligt godkendt merge med beskeden: ja bro jeg har gennemgået PR 12 og godkender merge, lad os gå videre til næste opgave med tilgængelighed og timer. PR 12 blev merged i e56d3eb9a042564e5a90317d49fa1432da375cf7. Den allerede godkendte specifikation i issue 4 blev derefter frigivet som Approved. n8n startede job b372d378-6f27-4e3d-b3b0-052f2a64a632 den 16. december kl. 16:31:42 UTC.
+
+## Tredje appresultat, 16. december 2026
+
+Job b372d378-6f27-4e3d-b3b0-052f2a64a632 byggede opgave 4 oven på merge af PR 12. Det tog cirka 2 minutter og 35 sekunder. n8n afleverede resultatet i PR 13. Runnerens uafhængige kontrol bestod 18 apptests, 26 runnertests og workflowkontrakten. De syv ændrede filer ligger i app/vagtplan. Ingen eksisterende tests eller .github-filer blev ændret. Codex gennemgik diffen og prøvede grænser, kvarterer, timer pr. uge, utilgængelighed i begge konfliktretninger, fjernelse og rettelse i browseren. Resultaterne ligger i docs/evidence/03-tilgaengelighed-timer.json. Brugerens egen afprøvning og gennemgang af PR 13 afventer; opgave 5 er ikke frigivet.

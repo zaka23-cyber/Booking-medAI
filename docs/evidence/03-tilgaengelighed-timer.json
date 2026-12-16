@@ -1,0 +1,63 @@
+{
+  "job_id": "b372d378-6f27-4e3d-b3b0-052f2a64a632",
+  "started_at": "2026-12-16T16:31:42.788079+00:00",
+  "stopped_at": "2026-12-16T16:34:17.596233+00:00",
+  "state": "done",
+  "acknowledged": true,
+  "issue": "https://github.com/zaka23-cyber/Booking-medAI/issues/4",
+  "pull_request": "https://github.com/zaka23-cyber/Booking-medAI/pull/13",
+  "head_sha": "1a6d7ddb64225dd48c1ba9f81b43f6632170f2a6",
+  "execution_mode": "isolated",
+  "base_merge": "e56d3eb9a042564e5a90317d49fa1432da375cf7",
+  "verification": {
+    "source_changed": true,
+    "flagged_files": [],
+    "checks": [
+      {
+        "name": "Vagtplan",
+        "exit_code": 0,
+        "test_count": 18
+      },
+      {
+        "name": "Runner",
+        "exit_code": 0,
+        "test_count": 26
+      },
+      {
+        "name": "Workflowkontrakt",
+        "exit_code": 0,
+        "test_count": null
+      }
+    ]
+  },
+  "files_changed": [
+    "app/vagtplan/README.md",
+    "app/vagtplan/employees.mjs",
+    "app/vagtplan/index.html",
+    "app/vagtplan/main.mjs",
+    "app/vagtplan/planning.test.mjs",
+    "app/vagtplan/shifts.mjs",
+    "app/vagtplan/style.css"
+  ],
+  "user_review": "Afventer brugerens egen afprøvning og gennemgang af PR 13.",
+  "merged": false,
+  "browser_check": {
+    "performed_by": "Codex, ikke brugerens personlige gennemgang",
+    "date": "2026-12-16",
+    "checks": [
+      "ny medarbejder viser 0 af 37 timer",
+      "4,25 timers grænse og vagt 08:00–12:15 giver 4,25 planlagte timer",
+      "sænkning til 4 timer afvises, mens den gemte grænse og vagten bevares",
+      "ekstra vagt på 15 minutter i samme uge afvises på timegrænsen",
+      "næste uge accepterer en time og viser kun den uges timer",
+      "utilgængelighed 10:00–12:00 oprettes",
+      "vagt 10:00–11:00 afvises på utilgængelighed uden dataændring",
+      "ny utilgængelighed 08:30–09:15 afvises på eksisterende vagt 08:00–09:00",
+      "efter fjernelse af utilgængelighed accepteres 10:00–11:00 og ugens total bliver 2 timer",
+      "rettelse af første vagt til 08:00–09:15 giver total 2,25 timer uden dobbelttælling",
+      "grænse på 1,1 time afvises, fordi den ikke ligger i kvarterstrin",
+      "sænkning til 3 timer i en uge med 2,25 timer afvises, fordi en anden uge har 4,25 planlagte timer",
+      "Gem grænse, Tilføj utilgængelighed og Gem vagt aktiveret med tastatur"
+    ]
+  }
+}

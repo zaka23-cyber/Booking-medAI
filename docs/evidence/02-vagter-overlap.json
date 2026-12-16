@@ -111,9 +111,10 @@
         "source": "Brugerens egen afprøvning, rapporteret i chatten"
       }
     ],
-    "diff_review": "Afventer brugerens egen gennemgang.",
-    "merge_approved": false,
-    "source": "Brugerens egne svar i chatten"
+    "diff_review": "Brugeren bekræfter at have gennemgået PR 12 den 16. december 2026.",
+    "merge_approved": true,
+    "source": "Brugerens egne svar og konkrete godkendelse i chatten"
   },
-  "merged": false
+  "merged": true,
+  "merge_sha": "e56d3eb9a042564e5a90317d49fa1432da375cf7"
 }

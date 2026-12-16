@@ -1,19 +1,19 @@
 # Kravtjek den 16. december 2026
 
-Projektet er ikke afleveringsklart endnu. Den første appopgave er bygget, personligt afprøvet og gennemgået af brugeren. PR 9 er merged med brugerens udtrykkelige godkendelse. Opgave 3 er bygget i PR 12 og personligt afprøvet af brugeren med seks prøver. Brugerens diffgennemgang og godkendelse af PR 12 afventer. Flere appopgaver og den afsluttende vurdering mangler.
+Projektet er ikke afleveringsklart endnu. Tre appopgaver har PR. Brugeren har personligt afprøvet og gennemgået de to første og godkendt merge af PR 9 og PR 12. Tilgængelighed og ugentlige timer er bygget i PR 13 og afventer brugerens egen afprøvning og gennemgang. Flere appopgaver og den afsluttende vurdering mangler.
 
 Grundlag: [eksamensopgaven, version 2](https://vogelsang.github.io/AI-Agenter-E2026-public/projects/factory-project.html). Kontrollen gælder Booking-medAI; gamle skakopgaver tælles ikke med.
 
 | Krav eller del | Faktisk status |
 | --- | --- |
-| Ét offentligt repo med fabrik og appmappe | Repoet er offentligt. Fabrikken og første appdel ligger på main efter merge af PR 9. Workflowforklaringer i PR 8 og filbegrænsningen i PR 11 afventer fortsat brugerens gennemgang. De opdaterede workflows og filbegrænsningen kører lokalt. |
+| Ét offentligt repo med fabrik og appmappe | Repoet er offentligt. Fabrikken og de to første appdele ligger på main efter merge af PR 9 og PR 12. Workflowforklaringer i PR 8 og filbegrænsningen i PR 11 afventer fortsat brugerens gennemgang. De opdaterede workflows og filbegrænsningen kører lokalt. |
 | n8n på tidsplan, GitHub-labels, AI-præcisering | De fire A–D-workflows er publiceret. Der er rigtige AI-kommentarer på de nye issues. Seneste kørsel af hver publiceret version havde status success. |
 | Fast skabelon, prompt og arkitekturdiagram | Filerne findes. Brugeren skal selv gennemgå dem og kunne forklare valgene. |
-| Basic B: HTTP-runner, ét job, egen forfatter, branch issue-N og PR | Issue 2 blev startet automatisk, bygget i container og afleveret i PR 9. Brugeren gennemførte fem appprøver, gennemgik ændringerne og godkendte merge den 16. december. |
+| Basic B: HTTP-runner, ét job, egen forfatter, branch issue-N og PR | n8n har startet tre appjobs og afleveret resultater i PR 9, PR 12 og PR 13. PR 9 og PR 12 er personligt afprøvet, gennemgået og merged med brugerens konkrete godkendelse. PR 13 afventer. |
 | Spørgsmål, ejersvar, genkø og fejl/30 minutter | Lokale kontroller dækker reglerne. To faktiske startforsøg på issue 3 stoppede med HTTP 503; n8n registrerede Stuck og kvitterede resultaterne. En brudt loginfilbinding i gatewayen blev genetableret ved genstart, og opgaven genkøet. Et rigtigt question-forløb med ejersvar er stadig ikke dokumenteret. |
-| Advanced-grundlag: uafhængige tests og Flagged | Runneren har faktisk kørt 8 apptests, 26 runnertests og workflowkontrakten for issue 2. Ingen filer udløste Flagged i den opgave; selve flagreglen er testet lokalt. |
+| Advanced-grundlag: uafhængige tests og Flagged | De tre appjobs bestod henholdsvis 8, 14 og 18 apptests samt hver 26 runnertests og workflowkontrakten. Ingen af de tre ændrede eksisterende tests eller .github-filer. Selve flagreglen er testet lokalt. |
 | Advanced-grundlag: isoleret kodeagent | Første appjob kørte isoleret. Docker-netværket er internt; agenten får en projektkopi og en afgrænset modelgateway. Testcontainerne har intet netværk. Dette er ikke en garanti mod alle tænkelige fejl. |
-| Mindst fem virkelige opgaver med issues og PR'er | To appopgaver har PR, og den første er personligt gennemgået og merged. Seks appopgaver er planlagt og godkendt. Fejlede forsøg og opsætnings-PR'er tæller ikke som ekstra appopgaver. |
+| Mindst fem virkelige opgaver med issues og PR'er | Tre appopgaver har PR, og to er personligt afprøvet, gennemgået og merged. Seks appopgaver er planlagt og godkendt. Fejlede forsøg og opsætnings-PR'er tæller ikke som ekstra appopgaver. |
 | Rapport på højst fem sider | En rapport med to billeder findes i Google Docs og Word, begge kontrolleret som fem sider. Den beskriver faktiske resultater og begrænsninger, men skal opdateres med de resterende kørsler før aflevering. Ingen målt pris pr. opgave er dokumenteret. |
 | Mundtlig demonstration og WISEflow-aflevering | Mangler. Brugeren skal kunne vise en opgave gennem systemet og forklare sine egne kontrolpunkter. |
 
@@ -23,7 +23,7 @@ De lokale kontroller bestod ved dette kravtjek: 26 Python-tests, 14 præcisering
 
 ## Hvad skal der ske nu?
 
-1. PR 9 er personligt afprøvet, gennemgået og merged. PR 8 med workflowændringer og vejledninger samt PR 11 med filbegrænsningen afventer stadig brugerens gennemgang.
+1. Brugeren prøver og gennemgår PR 13. PR 9 og PR 12 er merged med konkret godkendelse. PR 8 med workflowændringer og vejledninger samt PR 11 med filbegrænsningen afventer også brugerens gennemgang.
 2. De resterende godkendte appopgaver køres én ad gangen efter den foregående gennemgang og merge. Hver opgave får dokumenteret resultat og faktiske tests. Mindstekravet er fem; den aftalte plan har seks.
 3. Demonstrér og dokumentér også et spørgsmål med ejersvar. Den faktiske Stuck-fejl på opgave 3 er registreret; lokale fejlprøver holdes adskilt fra rigtige jobs.
 4. Opdater rapporten ud fra de resterende forløb, gennemgå prompt og skabelon og øv demonstrationen.
