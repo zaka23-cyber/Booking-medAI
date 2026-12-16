@@ -13,7 +13,7 @@ Projektet har to ting: en softwarefabrik og den vagtplan, fabrikken bygger. AI b
 | Python-runner | Starter og stopper kodeagenten, kontrollerer resultatet og afleverer koden. |
 | Codex med gpt-6.2-sol | Læser projektet og den godkendte opgave og skriver kode og tests. |
 | Docker | Afgrænser agentens arbejdsmiljø fra resten af computeren. |
-| Appen | Viser brugerfladen med HTML og CSS; JavaScript styrer datoer og medarbejdere. Node bruges til at køre appens tests. |
+| Appen | Viser brugerfladen med HTML og CSS; JavaScript styrer datoer, medarbejdere, vagter, timegrænser og bemandingsberegning. Node bruges til at køre appens tests. |
 
 ```mermaid
 flowchart TD
@@ -47,7 +47,7 @@ HTTP er forbindelsen mellem n8n og runneren. n8n sender i praksis beskeden start
 
 **D følger din beslutning.** Du læser ændringerne og prøver appen. Du kan bede om rettelser, afvise eller godkende merge. Merge betyder, at ændringen bliver en del af main. Hvert andet minut læser D GitHub og sætter Done ved en merged PR eller et lukket issue. Done kan derfor også betyde, at en opgave er lukket uden at blive bygget; det skal evalueres ærligt.
 
-Issue 2 har faktisk nået PR 9 med 8 beståede apptests. Den afventer stadig din egen gennemgang. Det sidste trin er endnu ikke udført i det nye projekt.
+Issue 2 nåede faktisk PR 9 med 8 beståede apptests. Den 16. december 2026 bekræftede brugeren fem egne appprøver, sin diffgennemgang og godkendte merge. PR 12 og PR 13 er også personligt afprøvet og merged med konkrete godkendelser. Den løbende status for de senere opgaver findes i [kravtjekket](kravtjek.md) og de afgrænsede [evidensfiler](evidence/).
 
 ## Når arbejdet stopper
 
@@ -55,7 +55,7 @@ Issue 2 har faktisk nået PR 9 med 8 beståede apptests. Den afventer stadig din
 - **stuck:** Agenten fejler, resultatet afvises af kontrollen, eller jobfristen på 30 minutter nås. C sætter Stuck. Du vælger rettelse/genkørsel eller lukker opgaven.
 - **Flagged:** En ekstra advarsel om ændrede eksisterende tests eller .github, ikke en godkendelse eller en almindelig slutstatus.
 
-Disse veje er implementeret og kontrolleret lokalt. De er ikke endnu dokumenteret som rigtige question-/stuck-forløb i Booking-medAI.
+Disse veje er implementeret og kontrolleret lokalt. To rigtige startforsøg på issue 3 gav HTTP 503 og Stuck; efter genstart af modelgatewayen blev opgaven bygget. Et rigtigt question-forløb med ejerens svar er endnu ikke dokumenteret. Fixtures holdes adskilt fra rigtige jobs.
 
 ## Hvorfor er der mange noder?
 
@@ -77,7 +77,7 @@ Det beskytter bestemte grænser. Det beviser ikke, at koden er fejlfri. Tests d�
 - `workflow-code/`: almindelig JavaScript til kontrollen i n8n.
 - `runner/server.py` og `runner/isolation.py`: HTTP-runneren, jobstyring og containere.
 - `config/factory.json`: repo, grænser og faste testkommandoer.
-- `app/vagtplan/`: selve appen, som er på appbranchen indtil merge.
+- `app/vagtplan/`: selve appen. Godkendte ændringer samles i main; nye forslag ligger på deres issue-N-branch indtil merge.
 
 ## Forklar det med egne ord
 
