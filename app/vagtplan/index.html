@@ -43,6 +43,31 @@
           <button id="shift-cancel" type="button" hidden>Annullér</button>
         </div>
       </form>
+      <h3>Utilgængelighed</h3>
+      <form id="unavailable-form" novalidate>
+        <div class="actions">
+          <div>
+            <label for="unavailable-date">Dato</label>
+            <input id="unavailable-date" type="date" required>
+          </div>
+          <div>
+            <label for="unavailable-employee">Medarbejder</label>
+            <select id="unavailable-employee" required></select>
+          </div>
+          <div>
+            <label for="unavailable-start">Start</label>
+            <input id="unavailable-start" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+          <div>
+            <label for="unavailable-end">Slut</label>
+            <input id="unavailable-end" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+        </div>
+        <p id="unavailable-error" role="alert"></p>
+        <div class="actions">
+          <button id="unavailable-save" type="submit">Tilføj utilgængelighed</button>
+        </div>
+      </form>
     </section>
     <section aria-labelledby="employees-heading">
       <h2 id="employees-heading">Medarbejdere</h2>

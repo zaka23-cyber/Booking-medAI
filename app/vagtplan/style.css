@@ -110,7 +110,9 @@ textarea {
 
 #name-error,
 #shift-error,
-#employee-remove-error {
+#employee-remove-error,
+#unavailable-error,
+.planning-error {
   color: #962324;
   margin-block: 0.5rem;
 }
@@ -129,4 +131,17 @@ textarea {
 
 .shifts .actions {
   margin-top: 0.25rem;
+}
+
+#employees form {
+  flex-basis: 100%;
+}
+
+#employees input[type="number"] {
+  width: 7rem;
+  margin-inline-end: 0.5rem;
+}
+
+.planning-error:empty {
+  margin: 0;
 }
