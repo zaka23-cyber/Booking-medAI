@@ -1,6 +1,6 @@
 # Kravtjek den 16. december 2026
 
-Projektet er ikke afleveringsklart endnu. Tre appopgaver har PR. Brugeren har personligt afprøvet og gennemgået de to første og godkendt merge af PR 9 og PR 12. Tilgængelighed og ugentlige timer er bygget i PR 13 og afventer brugerens egen afprøvning og gennemgang. Flere appopgaver og den afsluttende vurdering mangler.
+Projektet er ikke afleveringsklart endnu. Tre appopgaver har PR. Brugeren har personligt afprøvet og gennemgået de to første og godkendt merge af PR 9 og PR 12. Tilgængelighed og ugentlige timer er bygget i PR 13 og personligt afprøvet af brugeren med otte prøver. Diffgennemgang og konkret mergegodkendelse af PR 13 afventer. Flere appopgaver og den afsluttende vurdering mangler.
 
 Grundlag: [eksamensopgaven, version 2](https://vogelsang.github.io/AI-Agenter-E2026-public/projects/factory-project.html). Kontrollen gælder Booking-medAI; gamle skakopgaver tælles ikke med.
 
@@ -23,7 +23,7 @@ De lokale kontroller bestod ved dette kravtjek: 26 Python-tests, 14 præcisering
 
 ## Hvad skal der ske nu?
 
-1. Brugeren prøver og gennemgår PR 13. PR 9 og PR 12 er merged med konkret godkendelse. PR 8 med workflowændringer og vejledninger samt PR 11 med filbegrænsningen afventer også brugerens gennemgang.
+1. Brugeren gennemgår PR 13; de otte appprøver bestod. PR 9 og PR 12 er merged med konkret godkendelse. PR 8 med workflowændringer og vejledninger samt PR 11 med filbegrænsningen afventer også brugerens gennemgang.
 2. De resterende godkendte appopgaver køres én ad gangen efter den foregående gennemgang og merge. Hver opgave får dokumenteret resultat og faktiske tests. Mindstekravet er fem; den aftalte plan har seks.
 3. Demonstrér og dokumentér også et spørgsmål med ejersvar. Den faktiske Stuck-fejl på opgave 3 er registreret; lokale fejlprøver holdes adskilt fra rigtige jobs.
 4. Opdater rapporten ud fra de resterende forløb, gennemgå prompt og skabelon og øv demonstrationen.

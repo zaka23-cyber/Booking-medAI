@@ -39,7 +39,66 @@
     "app/vagtplan/shifts.mjs",
     "app/vagtplan/style.css"
   ],
-  "user_review": "Afventer brugerens egen afprøvning og gennemgang af PR 13.",
+  "user_review": {
+    "date": "2026-12-16",
+    "checks": [
+      {
+        "action": "Forsøg at sænke Mias ugentlige grænse til 3 timer, mens hun har 4 timer planlagt",
+        "result": "Brugeren bekræfter beskeden om flere planlagte timer end grænsen i mindst én uge, og at visningen stadig er 4 af 37 timer.",
+        "user_reply": "ja den siger der er allerede planlagt flere timer end grænsen i mindst én uge, og der står stadig 4 af 37 timer, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Gem en ugentlig grænse på 4 timer for Mia, som allerede har 4 timer planlagt",
+        "result": "Brugeren bekræfter visningen 4 af 4 timer planlagt i ugen, og at fejlbeskeden forsvandt.",
+        "user_reply": "ja nu står der 4 af 4 timer planlagt i ugen og fejlbeskeden er væk, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Forsøg at oprette Mias vagt 12:00–12:15 samme mandag, hvor hun allerede har 4 af 4 timer planlagt",
+        "result": "Brugeren bekræfter fejlen Vagten overskrider medarbejderens timegrænse for ugen og uændret visning 4 af 4 timer.",
+        "user_reply": "ja nu siger den vagten overskrider medarbejderens timegrænse for ugen og der står stadig 4 af 4 timer, hva så nu bro",
+        "source": "Brugerens egen aktivering og afprøvning, rapporteret i chatten",
+        "assistance": "Efter et skærmbillede med en anden fejl i utilgængelighedsformularen gjorde Codex felterne i den korrekte vagtformular klar. Først brugerens efterfølgende bekræftelse er registreret som bestået timegrænseprøve."
+      },
+      {
+        "action": "Tilføj Mias utilgængelighed 13:00–14:00 mandag uden at ændre de planlagte arbejdstimer",
+        "result": "Brugeren bekræfter linjen Mia utilgængelig 13:00–14:00 under mandag og uændret visning 4 af 4 timer.",
+        "user_reply": "ja nu står der Mia utilgængelig 13:00–14:00 under mandag og stadig 4 af 4 timer, hva så nu bro men hvor ser jeg hun er tilgenlig den gik igenmen der jeg klikke tilføj utilgenlighed",
+        "source": "Brugerens egen aktivering og afprøvning, rapporteret i chatten",
+        "assistance": "Codex havde udfyldt utilgængelighedsformularen før brugerens klik. Forskellen på at gemme utilgængelighed og oprette en vagt blev forklaret efter brugerens spørgsmål."
+      },
+      {
+        "action": "Forsøg at oprette Mias vagt 13:00–13:15 i hendes utilgængelige tidsrum 13:00–14:00",
+        "result": "Brugeren bekræfter beskeden om, at vagten overlapper et tidsrum, hvor medarbejderen er utilgængelig.",
+        "user_reply": "ja nu siger den vagten overlapper et tidsrum hvor medarbejderen er utilgængelig, hva så nu bro",
+        "source": "Brugerens egen aktivering og afprøvning, rapporteret i chatten",
+        "assistance": "Codex satte grænsen tilbage til 37 timer og udfyldte vagtformularen før brugerens klik, så prøven handlede om utilgængelighed."
+      },
+      {
+        "action": "Forsøg at tilføje Mias utilgængelighed 08:30–09:00 oven i hendes eksisterende vagt 08:00–12:00",
+        "result": "Brugeren bekræfter beskeden Tidsrummet overlapper en planlagt vagt for medarbejderen.",
+        "user_reply": "ja nu siger den tidsrummet overlapper en planlagt vagt for medarbejderen, hva så nu bro",
+        "source": "Brugerens egen aktivering og afprøvning, rapporteret i chatten",
+        "assistance": "Codex havde udfyldt utilgængelighedsformularen før brugerens klik."
+      },
+      {
+        "action": "Fjern Mias utilgængelighed 13:00–14:00 og opret derefter vagten 13:00–13:15",
+        "result": "Brugeren bekræfter, at Mia 13:00–13:15 vises under mandag, og at ugens timetal bliver 4,25 af 37.",
+        "user_reply": "ja nu står der Mia 13:00–13:15 under mandag og 4,25 af 37 timer, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Skift til næste uge og tilbage, og kontroller at planlagte timer kun tælles i den valgte uge",
+        "result": "Brugeren bekræfter 0 af 37 timer i næste uge og at vagterne samt 4,25 af 37 timer kommer tilbage i den oprindelige uge.",
+        "user_reply": "ja der står 0 af 37 timer i næste uge, og når jeg går tilbage kommer vagterne og 4,25 af 37 timer tilbage, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      }
+    ],
+    "diff_review": "Afventer brugerens egen gennemgang.",
+    "merge_approved": false,
+    "source": "Brugerens egne svar i chatten. Codex hjalp med vejledning og nogle formularfelter."
+  },
   "merged": false,
   "browser_check": {
     "performed_by": "Codex, ikke brugerens personlige gennemgang",
