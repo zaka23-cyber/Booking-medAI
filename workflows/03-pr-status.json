@@ -1,6 +1,6 @@
 {
   "id": "BookingVagt2026PR03",
-  "name": "Vagtplan 03 - PR-sporing",
+  "name": "Vagtplan · D – Følg pull requesten",
   "active": false,
   "nodes": [
     {
@@ -202,6 +202,54 @@
           "name": "Factory - GitHub eksamensrepo"
         }
       }
+    },
+    {
+      "id": "44ae2053-90d0-5e77-9a5d-65cdb7a83ae3",
+      "name": "1. Find PR og opgave",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Find PR og opgave\nLæs PR'er og issues fra dette repo. Branch-navnet issue-N kobler dem sammen.",
+        "width": 470,
+        "height": 270,
+        "color": 7
+      },
+      "position": [
+        180,
+        -300
+      ]
+    },
+    {
+      "id": "1cce2360-ce27-5674-a6f6-7854f0002a65",
+      "name": "2. Find den rigtige status",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Find den rigtige status\nEn åben PR kan give Your QA. En merged PR eller et lukket issue giver Done.",
+        "width": 470,
+        "height": 270,
+        "color": 5
+      },
+      "position": [
+        680,
+        -300
+      ]
+    },
+    {
+      "id": "3f376320-734b-5093-930d-c533d030d2ae",
+      "name": "3. Opdater kun ved behov",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Opdater kun ved behov\nOpgaven genlæses, og andre labels bevares. Denne del følger dine beslutninger; den godkender og merger ikke.",
+        "width": 650,
+        "height": 270,
+        "color": 7
+      },
+      "position": [
+        1180,
+        -300
+      ]
     }
   ],
   "connections": {

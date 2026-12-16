@@ -1,6 +1,6 @@
 {
   "id": "BookingVagt2026Results04",
-  "name": "Vagtplan 04 - Runnerresultater og svar",
+  "name": "Vagtplan · C – Hent agentens resultat",
   "active": false,
   "nodes": [
     {
@@ -171,7 +171,7 @@
           },
           "conditions": [
             {
-              "id": "0fb5f036-d82b-4a29-b078-35262734f306",
+              "id": "1ed7f8ed-634b-4d41-9fec-3558a3b74984",
               "leftValue": "={{ $json.skip }}",
               "rightValue": true,
               "operator": {
@@ -205,7 +205,7 @@
           },
           "conditions": [
             {
-              "id": "b82d1714-7c50-45b7-b899-8b02a9798734",
+              "id": "df2deb1c-9ec7-4427-9b55-279e3c3ae4a5",
               "leftValue": "={{ $json.status === 'done' }}",
               "rightValue": true,
               "operator": {
@@ -272,7 +272,7 @@
           },
           "conditions": [
             {
-              "id": "3d374abc-ae89-40de-b9a7-e4f908d657d0",
+              "id": "2e7581e5-2c9d-4ed0-aa71-c3d46ae0c020",
               "leftValue": "={{ $json.comment_needed }}",
               "rightValue": true,
               "operator": {
@@ -382,7 +382,7 @@
           },
           "conditions": [
             {
-              "id": "29457014-f354-4e21-8dc8-9b7f2e670354",
+              "id": "16d7a902-365a-43a8-b281-cc1c44a12268",
               "leftValue": "={{ $json.write }}",
               "rightValue": true,
               "operator": {
@@ -634,6 +634,70 @@
           "name": "Factory - GitHub eksamensrepo"
         }
       }
+    },
+    {
+      "id": "0e6d42cc-99b3-518a-9ff8-f7762a848976",
+      "name": "1. Hent et resultat",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Hent et resultat\nHvert minut spørges runneren. Ingen færdige jobs betyder ingen ændring på GitHub.",
+        "width": 880,
+        "height": 270,
+        "color": 7
+      },
+      "position": [
+        180,
+        -380
+      ]
+    },
+    {
+      "id": "8aeb9499-c2c9-5662-a378-c53008b13185",
+      "name": "2. Brug resultatets status",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Brug resultatets status\ndone → PR og Your QA\n\nquestion → kommentar og Waiting for you\n\nstuck → forklaring og Stuck",
+        "width": 1060,
+        "height": 270,
+        "color": 5
+      },
+      "position": [
+        1080,
+        -380
+      ]
+    },
+    {
+      "id": "bc8c6cf9-b2cc-5374-ba53-a496764b63ad",
+      "name": "3. Afslut sikkert",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Afslut sikkert\nLæs brugerens status igen. Bevar brugerens beslutning. Kvitter derefter jobbet, så køen bliver fri. Ingen automatisk merge.",
+        "width": 1080,
+        "height": 270,
+        "color": 7
+      },
+      "position": [
+        2160,
+        -380
+      ]
+    },
+    {
+      "id": "980fbc8a-e9e0-55f5-947f-5a2c035f6356",
+      "name": "4. Et svar genstarter en ventende opgave",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 4. Et svar genstarter en ventende opgave\nKun et nyt svar fra ejeren efter agentens spørgsmål genkøer den allerede godkendte opgave. En ny specifikation kræver stadig brugerens godkendelse.",
+        "width": 1660,
+        "height": 430,
+        "color": 7
+      },
+      "position": [
+        180,
+        360
+      ]
     }
   ],
   "connections": {

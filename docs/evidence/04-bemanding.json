@@ -1,0 +1,74 @@
+{
+  "job_id": "49b0ab9c-2a76-4f5f-a5a8-e6e2cc6bd264",
+  "started_at": "2026-12-16T17:22:42.438171+00:00",
+  "stopped_at": "2026-12-16T17:24:10.170921+00:00",
+  "state": "done",
+  "acknowledged": true,
+  "issue": "https://github.com/zaka23-cyber/Booking-medAI/issues/5",
+  "pull_request": "https://github.com/zaka23-cyber/Booking-medAI/pull/14",
+  "head_sha": "072ff7aaf056f74e611c9b5a9f142cf5d0d1c439",
+  "base_merge": "e941b6e3be3f039ce98c2b2dd344419b21cb1fa0",
+  "execution_mode": "isolated",
+  "verification": {
+    "source_changed": true,
+    "flagged_files": [],
+    "checks": [
+      {
+        "name": "Vagtplan",
+        "exit_code": 0,
+        "test_count": 23
+      },
+      {
+        "name": "Runner",
+        "exit_code": 0,
+        "test_count": 26
+      },
+      {
+        "name": "Workflowkontrakt",
+        "exit_code": 0,
+        "test_count": null
+      }
+    ]
+  },
+  "files_changed": [
+    "app/vagtplan/main.mjs",
+    "app/vagtplan/shifts.mjs",
+    "app/vagtplan/staffing.test.mjs",
+    "app/vagtplan/style.css"
+  ],
+  "merged": true,
+  "user_review": {
+    "date": "2026-12-16",
+    "checks": [
+      {
+        "action": "Opret Mias klargjorte mandagsvagt 08:00–12:00 med bemandingsmål 1",
+        "result": "12:00–20:00: mangler 1 medarbejder",
+        "assistance": "Codex oprettede Mia og klargjorde vagtfelterne. Brugeren klikkede Opret vagt og læste resultatet."
+      },
+      {
+        "action": "Skift mandagens bemandingsmål til 0",
+        "result": "Ingen mangler"
+      }
+    ],
+    "diff_review": "Brugeren bekræftede i chatten, at PR 14 var gennemgået.",
+    "merge_approved": true,
+    "source": "Brugerens egen afprøvning og konkrete godkendelse i chatten",
+    "user_reply": "ja bro den viser 12:00–20:00: mangler 1 medarbejder, og ved mål 0 står der Ingen mangler. jeg har gennemgået PR 14 og godkender merge, lad os gå videre med gem og hent"
+  },
+  "browser_check": {
+    "performed_by": "Codex, ikke brugerens personlige gennemgang",
+    "date": "2026-12-16",
+    "checks": [
+      "Tom uge viser ét samlet hul 08:00–20:00 med mangel på 1 medarbejder på alle syv dage.",
+      "Mål 0 giver Ingen mangler uden at oprette vagter.",
+      "Mål 2 med Mia 08:00–12:00 giver mangel på 1 indtil 12 og 2 resten af dagen.",
+      "Mia 08:00–12:00 og Ali 12:00–20:00 med mål 1 giver Ingen mangler, også ved den fælles grænse.",
+      "Mål 2 med to samtidige medarbejdere 08:00–12:00 og én eftermiddag giver kun mangel på 1 fra 12 til 20.",
+      "Rettelse af Alis eftermiddagsvagt til 13:00–20:00 giver mangel på 2 fra 12 til 13 og 1 fra 13 til 20.",
+      "Sletning af eftermiddagsvagten samler hullet 12:00–20:00 med mangel på 2.",
+      "Næste uge har standardmål 1 og ingen vagter; tilbagegang bevarer den første uges mål 2 og vagter.",
+      "Genindlæsning nulstiller testdata og mål; gem/hent er endnu ikke bygget."
+    ]
+  },
+  "merge_commit_sha": "bfa5ef9e764700c3525b7509ddd01abdd0e96526"
+}

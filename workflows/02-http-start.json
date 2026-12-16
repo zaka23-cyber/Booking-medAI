@@ -1,6 +1,6 @@
 {
   "id": "BookingVagt2026Start02",
-  "name": "Vagtplan 02 - HTTP-start af godkendt opgave",
+  "name": "Vagtplan · B – Start kodeagenten",
   "active": false,
   "nodes": [
     {
@@ -237,6 +237,54 @@
           "name": "Vagtplan - lokal HTTP-runner"
         }
       }
+    },
+    {
+      "id": "f6f5c829-4ff2-5d32-ace5-1e2a308acb40",
+      "name": "1. Find en godkendt opgave",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Find en godkendt opgave\nLæs køen og vælg kun ejerens Approved-opgave. En Building-opgave spærrer nye starter.",
+        "width": 460,
+        "height": 270,
+        "color": 7
+      },
+      "position": [
+        180,
+        -300
+      ]
+    },
+    {
+      "id": "b1f33d53-c0c7-5d71-ae15-2456e7601e18",
+      "name": "2. Reserver plads",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2. Reserver plads\nRunneren reserveres før statusskift. Er den optaget, slutter kørslen her.",
+        "width": 460,
+        "height": 270,
+        "color": 7
+      },
+      "position": [
+        640,
+        -300
+      ]
+    },
+    {
+      "id": "2826d5a7-3cdd-515c-a070-861495df3c20",
+      "name": "3. Start arbejdet",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Start arbejdet\nGodkendelsen genlæses, Building sættes, og runneren startes. HTTP-kaldet venter ikke på, at Codex bliver færdig.",
+        "width": 930,
+        "height": 270,
+        "color": 5
+      },
+      "position": [
+        1100,
+        -300
+      ]
     }
   ],
   "connections": {
