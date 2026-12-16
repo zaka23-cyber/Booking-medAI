@@ -94,6 +94,10 @@ Job 72428b21-3f88-4a9b-8995-674bddc5b4a5 startede via n8n kl. 19:43:42 UTC fra h
 
 Job 72428b21-3f88-4a9b-8995-674bddc5b4a5 sluttede kl. 19:45:23 UTC efter cirka 1 minut og 41 sekunder. n8n åbnede PR 16 kl. 19:46:16 UTC. Runneren bestod 48 apptests, 26 runnertests og workflowkontrollen. De seks ændrede filer ligger i app/vagtplan.
 
-Codex afprøvede en ugekopi hen over nytår. En konflikt på søndagen afviste hele kopieringen. Efter fjernelse af konflikten kom begge vagter ind på de tilsvarende ugedage, og en eksisterende vagt blev bevaret. CSV-filen blev downloadet og læst med semikolon som skilletegn. De tre vagter, danske tegn, citater og decimalkomma kom med. Det fiktive navn med formelpræfiks blev gemt som tekst. Brugerens egen prøve og godkendelse af PR 16 afventer. Se docs/evidence/06-kopi-og-csv.json.
+Codex afprøvede en ugekopi hen over nytår. En konflikt på søndagen afviste hele kopieringen. Efter fjernelse af konflikten kom begge vagter ind på de tilsvarende ugedage, og en eksisterende vagt blev bevaret. CSV-filen blev downloadet og læst med semikolon som skilletegn. De tre vagter, danske tegn, citater og decimalkomma kom med. Det fiktive navn med formelpræfiks blev gemt som tekst. Brugerens efterfølgende prøve er dokumenteret under afleveringsversionen og i docs/evidence/06-kopi-og-csv.json.
 
 Den lokale samlede prøveversion 66c66d5 forener appen med workflowændringer og filbegrænsning. Her bestod 48 apptests, 37 runnertests i Docker og workflowkontrollerne. Prøven dokumenterer, at delene kan samles. Den tæller ikke som et nyt agentjob.
+
+## Afleveringsversion, 16. december 2026
+
+Brugeren kopierede den klargjorte vagt til ugen fra 28. december og åbnede CSV-filen i Numbers. Skærmbilledet viste Mia, 2026-12-28, 08:00, 12:00 og 4 timer fordelt på fem kolonner. Brugeren godkendte derefter konkret merge af PR 16, PR 8 og PR 11. Appens PR 16 blev merged i c93ce46d2daf747852d4671284b776790e30b8cb. Filgrænsen i PR 11 blev merged i 915053e340c39ccc3967ede59ded163799e2fe19. Denne dokumentation samles med de godkendte workflowændringer i PR 8.

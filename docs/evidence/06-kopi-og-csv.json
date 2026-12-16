@@ -48,9 +48,28 @@
     ]
   },
   "user_review": {
-    "checks": [],
-    "diff_review": "Afventer brugerens egen gennemgang og godkendelse.",
-    "merge_approved": false
+    "date": "2026-12-16",
+    "issue": 7,
+    "pull_request": 16,
+    "head_sha": "28d22f21d1ad0d5bdf43263edb5dcb1206b7ff4f",
+    "app_url": "http://127.0.0.1:8086/",
+    "checks": [
+      {
+        "action": "Kopiér Mias klargjorte mandagsvagt til ugen fra 28. december og åbn målugens CSV i Numbers.",
+        "result": "Numbers importerede en række for Mia den 2026-12-28 fra 08:00 til 12:00 med 4 timer. Medarbejder, ISO-dato, start, slut og timer stod i hver sin kolonne.",
+        "source": "Brugerens skærmbillede af Numbers den 16. december kl. 20.57."
+      }
+    ],
+    "diff_review": "Codex gennemgik de seks filer. Brugeren afprøvede appen i browseren og åbnede CSV-filen i Numbers.",
+    "merge_approved": true,
+    "assistance": "Codex klargjorde Mias vagt den 21. december kl. 08:00–12:00 og måldatoen 28. december. Brugeren kopierede vagten og åbnede CSV-filen.",
+    "merge_commit_sha": "c93ce46d2daf747852d4671284b776790e30b8cb",
+    "approval": {
+      "date": "2026-12-16",
+      "source": "Brugerens besked i chatten",
+      "head_sha": "28d22f21d1ad0d5bdf43263edb5dcb1206b7ff4f"
+    }
   },
-  "merged": false
+  "merged": true,
+  "merge_commit_sha": "c93ce46d2daf747852d4671284b776790e30b8cb"
 }
