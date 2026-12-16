@@ -65,7 +65,7 @@ export function staffingGaps(dayShifts, target = 1) {
   return gaps;
 }
 
-function duration({ start, end }) {
+export function duration({ start, end }) {
   return timeInMinutes(end) - timeInMinutes(start);
 }
 
@@ -136,4 +136,31 @@ export function removeShift(shifts, id) {
 export function getWeekShifts(shifts, date) {
   const days = new Set(getWeekDates(date).map(dateKey));
   return shifts.filter(shift => days.has(shift.date));
+}
+
+export function nextAvailableId(records, candidate = 1) {
+  const used = new Set(records.map(record => record.id));
+  while (used.has(candidate) || !Number.isSafeInteger(candidate)) {
+    candidate = candidate >= Number.MAX_SAFE_INTEGER ? 1 : candidate + 1;
+  }
+  return candidate;
+}
+
+export function copyWeek(shifts, employees, unavailable, sourceDate, targetDate, nextId = 1) {
+  if (!validDate(targetDate)) throw new Error('Vælg en dato i målugen.');
+
+  const sourceDays = getWeekDates(sourceDate).map(dateKey);
+  const targetDays = getWeekDates(new Date(`${targetDate}T12:00:00`)).map(dateKey);
+  if (sourceDays[0] === targetDays[0]) {
+    throw new Error('Vælg en anden uge end den viste uge.');
+  }
+
+  let result = shifts;
+  for (const shift of getWeekShifts(shifts, sourceDate)) {
+    const date = targetDays[sourceDays.indexOf(shift.date)];
+    const id = nextAvailableId(result, nextId);
+    result = addShift(result, employees, id, { ...shift, date }, unavailable);
+    nextId = id + 1;
+  }
+  return result;
 }

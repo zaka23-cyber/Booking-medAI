@@ -1,13 +1,16 @@
 import { addDays, getMonday, getWeekDates } from './dates.mjs';
+import { weekCsv } from './csv.mjs';
 import { addEmployee, removeEmployee, renameEmployee, setWeeklyLimit } from './employees.mjs';
 import {
-  addShift, addUnavailable, dateKey, getWeekShifts, plannedMinutes,
+  addShift, addUnavailable, copyWeek, dateKey, getWeekShifts, nextAvailableId, plannedMinutes,
   removeShift, removeUnavailable, staffingGaps, updateShift, weeklyLimit,
 } from './shifts.mjs';
 import { loadPlan, savePlan } from './storage.mjs';
 
 const daysList = document.querySelector('#days');
 const weekRange = document.querySelector('#week-range');
+const copyWeekDate = document.querySelector('#copy-week-date');
+const copyWeekStatus = document.querySelector('#copy-week-status');
 const employeeList = document.querySelector('#employees');
 const empty = document.querySelector('#empty');
 const form = document.querySelector('#employee-form');
@@ -49,14 +52,6 @@ let nextUnavailableId = 1;
 let staffingTargets = new Map();
 
 const planStatus = document.querySelector('#plan-status');
-
-function nextAvailableId(records, candidate = 1) {
-  const used = new Set(records.map(record => record.id));
-  while (used.has(candidate) || !Number.isSafeInteger(candidate)) {
-    candidate = candidate >= Number.MAX_SAFE_INTEGER ? 1 : candidate + 1;
-  }
-  return candidate;
-}
 
 const hoursFormat = new Intl.NumberFormat('da-DK');
 
@@ -184,6 +179,7 @@ function renderWeek() {
   const weekShifts = getWeekShifts(shifts, monday);
   const weekUnavailable = getWeekShifts(unavailable, monday);
   weekRange.textContent = dateFormat.formatRange(dates[0], dates[6]);
+  copyWeekStatus.textContent = '';
   daysList.replaceChildren(...dates.map(date => {
     const item = document.createElement('li');
     const time = document.createElement('time');
@@ -355,6 +351,38 @@ document.querySelector('#load-plan').addEventListener('click', () => {
 
 document.querySelector('#previous').addEventListener('click', () => changeWeek(-7));
 document.querySelector('#next').addEventListener('click', () => changeWeek(7));
+
+document.querySelector('#copy-week-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const previousCount = shifts.length;
+  try {
+    shifts = copyWeek(shifts, employees, unavailable, monday, copyWeekDate.value, nextShiftId);
+  } catch (error) {
+    copyWeekStatus.textContent = error.message;
+    return;
+  }
+  const copied = shifts.length - previousCount;
+  if (copied === 0) {
+    copyWeekStatus.textContent = 'Den viste uge har ingen vagter at kopiere.';
+    return;
+  }
+  nextShiftId = nextAvailableId(shifts, nextShiftId);
+  copyWeekStatus.textContent = copied === 1 ? '1 vagt kopieret.' : `${copied} vagter kopieret.`;
+});
+
+copyWeekDate.addEventListener('input', () => { copyWeekStatus.textContent = ''; });
+
+document.querySelector('#export-week').addEventListener('click', () => {
+  const blob = new Blob(['\uFEFF', weekCsv(shifts, employees, monday)], {
+    type: 'text/csv;charset=utf-8',
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `vagtplan-${dateKey(monday)}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 
 cancel.addEventListener('click', () => {
   const rename = employeeList.querySelector(`[data-employee-id="${editingId}"]`);

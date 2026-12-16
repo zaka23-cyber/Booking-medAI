@@ -22,6 +22,15 @@
         <button id="next" type="button">Næste uge</button>
       </nav>
       <p id="week-range" role="status"></p>
+      <form id="copy-week-form" novalidate>
+        <label for="copy-week-date">Dato i målugen</label>
+        <div class="actions">
+          <input id="copy-week-date" type="date" required>
+          <button type="submit">Kopiér uge</button>
+          <button id="export-week" type="button">Eksportér uge som CSV</button>
+        </div>
+      </form>
+      <p id="copy-week-status" role="status"></p>
       <ol id="days" class="days"></ol>
       <form id="shift-form" novalidate>
         <div class="actions">
