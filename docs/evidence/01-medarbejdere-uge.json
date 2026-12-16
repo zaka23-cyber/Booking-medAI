@@ -40,6 +40,44 @@
       "375 x 812 px: dokumentbredde 375 px"
     ]
   },
-  "user_review": "Afventer: brugeren har oplyst, at appen endnu ikke er prøvet personligt.",
-  "merged": false
+  "user_review": {
+    "date": "2026-12-16",
+    "checks": [
+      {
+        "action": "Opret medarbejderen Ali",
+        "result": "Brugeren oplyser, at Ali kommer frem på listen.",
+        "user_reply": "ja Ali kommer frem på listen, hva så nu",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Afvis dublet med forskellig brug af store og små bogstaver",
+        "result": "Brugeren oplyser, at appen viser Navnet er allerede i brug, og at der stadig kun er én medarbejder.",
+        "user_reply": "ja den siger navnet er allerede i brug og der er stadig kun én på listen, hva så nu",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Omdøb medarbejderen til Mia",
+        "result": "Brugeren oplyser, at medarbejderen nu hedder Mia, og at der stadig kun er én på listen.",
+        "user_reply": "ja nu står der Mia på listen og der er stadig kun én, hva så nu",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Skift en uge frem og tilbage",
+        "result": "Brugeren oplyser, at datoerne skifter korrekt, og at Mia bliver på medarbejderlisten.",
+        "user_reply": "ja datoerne skifter korrekt og Mia står stadig på listen, hva så nu",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Fjern den sidste medarbejder",
+        "result": "Brugeren oplyser, at listen bliver tom, og at Der er ingen medarbejdere endnu vises.",
+        "user_reply": "Ja, listen bliver tom, og beskeden vises",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      }
+    ],
+    "diff_review": "Brugeren bekræfter at have gennemgået ændringerne den 16. december 2026.",
+    "merge_approved": true,
+    "source": "Brugerens egne svar og udtrykkelige godkendelse i chatten"
+  },
+  "merged": true,
+  "merge_sha": "22d48b3d3d2fda5eab181a74c0f4c1d5ebf9be8b"
 }
