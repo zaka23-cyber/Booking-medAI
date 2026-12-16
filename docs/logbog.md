@@ -41,3 +41,7 @@ De fire A–D-workflows blev derefter importeret og publiceret i den eksisterend
 Brugeren prøvede selv oprettelse af Ali, afvisning af dubletten ali, omdøbning til Mia, uge frem/tilbage og fjernelse. Alle fem resultater blev bekræftet i chatten. Brugeren bekræftede derefter at have gennemgået ændringerne og godkendte merge af PR 9. Den blev merged i 22d48b3d3d2fda5eab181a74c0f4c1d5ebf9be8b. Først derefter blev den allerede godkendte opgave 3 frigivet.
 
 To startforsøg nåede n8n og runneren, men stoppede med HTTP 503 fra modelforbindelsen uden kodeændringer. Resultatworkflowet registrerede Stuck og kvitterede begge. Gatewayens eksisterende loginfil kunne ikke åbnes i containeren; genstart af kun projektets gateway genetablerede filbindingen. Den normale loginindlæsning blev kontrolleret uden at vise credentials. Opgave 3 genkøres efter rettelsen. Fejlede forsøg er ikke færdige appopgaver.
+
+## Andet appresultat, 16. december 2026
+
+Efter gatewayens genstart byggede job b6e086e2-92c7-4ac3-8c3d-550be2263bb0 opgave 3 på cirka to minutter. Resultatworkflowet åbnede PR 12. Runnerens uafhængige kontrol bestod 14 apptests, 26 runnertests og workflowkontrakten. Alle syv ændrede filer ligger i app/vagtplan, og ingen eksisterende testfiler blev ændret. Codex gennemgik diffen og prøvede appen med Ali og Mia: samtidige vagter for forskellige personer, overlap, tilstødende vagter, rettelse, ugevalg og sletning gav de forventede resultater. Brugerens egen prøve og gennemgang af PR 12 mangler. Opgave 4 er ikke frigivet. Se docs/evidence/02-vagter-overlap.json.

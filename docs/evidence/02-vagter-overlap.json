@@ -1,0 +1,76 @@
+{
+  "job_id": "b6e086e2-92c7-4ac3-8c3d-550be2263bb0",
+  "started_at": "2026-12-16T16:10:42.710109+00:00",
+  "stopped_at": "2026-12-16T16:12:42.441685+00:00",
+  "state": "done",
+  "acknowledged": true,
+  "issue": "https://github.com/zaka23-cyber/Booking-medAI/issues/3",
+  "pull_request": "https://github.com/zaka23-cyber/Booking-medAI/pull/12",
+  "head_sha": "54a1660eb007eff20159292032cd044cca1665c6",
+  "execution_mode": "isolated",
+  "base_merge": "22d48b3d3d2fda5eab181a74c0f4c1d5ebf9be8b",
+  "verification": {
+    "source_changed": true,
+    "flagged_files": [],
+    "checks": [
+      {
+        "name": "Vagtplan",
+        "exit_code": 0,
+        "test_count": 14
+      },
+      {
+        "name": "Runner",
+        "exit_code": 0,
+        "test_count": 26
+      },
+      {
+        "name": "Workflowkontrakt",
+        "exit_code": 0,
+        "test_count": null
+      }
+    ]
+  },
+  "files_changed": [
+    "app/vagtplan/README.md",
+    "app/vagtplan/employees.mjs",
+    "app/vagtplan/index.html",
+    "app/vagtplan/main.mjs",
+    "app/vagtplan/shifts.mjs",
+    "app/vagtplan/shifts.test.mjs",
+    "app/vagtplan/style.css"
+  ],
+  "earlier_attempts": [
+    {
+      "job_id": "a62448ab-f9b1-428a-a718-affb1a3af9a1",
+      "state": "stuck",
+      "started_at": "2026-12-16T16:06:42.787561+00:00",
+      "stopped_at": "2026-12-16T16:07:12.770991+00:00",
+      "acknowledged": true
+    },
+    {
+      "job_id": "b06a8ebb-cfac-4251-bbc2-28421fbcbb0f",
+      "state": "stuck",
+      "started_at": "2026-12-16T16:08:42.546152+00:00",
+      "stopped_at": "2026-12-16T16:09:09.875995+00:00",
+      "acknowledged": true
+    }
+  ],
+  "repair": "HTTP 503 fra modelforbindelsen. Gatewayens eksisterende loginfilbinding kunne ikke åbnes; genstart af kun projektets gateway genetablerede den. Ingen kodeændringer i de to fejlede forsøg.",
+  "browser_check": {
+    "performed_by": "Codex, ikke brugerens personlige gennemgang",
+    "date": "2026-12-16",
+    "checks": [
+      "Ali og Mia kan begge have 08:00–12:00 samme dag",
+      "Ali 11:00–13:00 afvises, når Ali allerede har 08:00–12:00",
+      "Ali 12:00–16:00 accepteres direkte efter første vagt",
+      "medarbejder med vagter kan ikke fjernes",
+      "Ret viser eksisterende værdier; 08:00 ændres til 08:15 uden selvkonflikt",
+      "ændring af første vagt til 12:15 afvises ved overlap med vagt nummer to",
+      "uge frem skjuler vagterne, og uge tilbage viser dem igen",
+      "efter sletning af begge Alis vagter kan Ali fjernes",
+      "Opret vagt og Gem vagt kan aktiveres med tastatur"
+    ]
+  },
+  "user_review": "Afventer brugerens egen afprøvning og gennemgang af PR 12.",
+  "merged": false
+}
