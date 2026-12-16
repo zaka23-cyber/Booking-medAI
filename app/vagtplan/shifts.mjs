@@ -1,4 +1,4 @@
-import { getWeekDates } from './dates.mjs';
+import { getMonday, getWeekDates } from './dates.mjs';
 
 export function dateKey(date) {
   const year = String(date.getFullYear()).padStart(4, '0');
@@ -17,32 +17,90 @@ function validTime(value) {
   return /^(?:(?:0[89]|1[0-9]):(?:00|15|30|45)|20:00)$/.test(value);
 }
 
-function validateShift(shifts, employees, { employeeId, date, start, end }, editingId) {
-  if (!employees.some(employee => employee.id === employeeId)) {
-    throw new Error('Vælg en eksisterende medarbejder.');
-  }
+function validateInterval(employees, { employeeId, date, start, end }) {
+  const employee = employees.find(employee => employee.id === employeeId);
+  if (!employee) throw new Error('Vælg en eksisterende medarbejder.');
   if (!validDate(date)) throw new Error('Vælg en gyldig dato.');
   if (!validTime(start) || !validTime(end)) {
     throw new Error('Vælg tider mellem 08:00 og 20:00 i trin på 15 minutter.');
   }
   if (start >= end) throw new Error('Start skal være før slut.');
 
-  if (shifts.some(shift =>
-    shift.id !== editingId && shift.employeeId === employeeId && shift.date === date &&
-    start < shift.end && shift.start < end
-  )) {
+  return employee;
+}
+
+function overlaps(interval, { employeeId, date, start, end }) {
+  return interval.employeeId === employeeId && interval.date === date &&
+    start < interval.end && interval.start < end;
+}
+
+function timeInMinutes(time) {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
+function duration({ start, end }) {
+  return timeInMinutes(end) - timeInMinutes(start);
+}
+
+export function weeklyLimit(employee) {
+  return employee.weeklyLimitMinutes ?? 37 * 60;
+}
+
+export function plannedMinutes(shifts, employeeId, weekDate) {
+  return getWeekShifts(shifts, weekDate).reduce(
+    (total, shift) => shift.employeeId === employeeId ? total + duration(shift) : total, 0
+  );
+}
+
+export function weeklyTotals(shifts, employeeId) {
+  const totals = new Map();
+  for (const shift of shifts) {
+    if (shift.employeeId !== employeeId) continue;
+    const week = dateKey(getMonday(new Date(`${shift.date}T12:00:00`)));
+    totals.set(week, (totals.get(week) ?? 0) + duration(shift));
+  }
+  return totals;
+}
+
+function validateShift(shifts, employees, values, unavailable, editingId) {
+  const employee = validateInterval(employees, values);
+  const otherShifts = shifts.filter(shift => shift.id !== editingId);
+  if (otherShifts.some(shift => overlaps(shift, values))) {
     throw new Error('Medarbejderen har allerede en vagt, der overlapper.');
   }
-  return { employeeId, date, start, end };
+  if (unavailable.some(interval => overlaps(interval, values))) {
+    throw new Error('Vagten overlapper et tidsrum, hvor medarbejderen er utilgængelig.');
+  }
+  const weekDate = new Date(`${values.date}T12:00:00`);
+  if (plannedMinutes(otherShifts, employee.id, weekDate) + duration(values) > weeklyLimit(employee)) {
+    throw new Error('Vagten overskrider medarbejderens timegrænse for ugen.');
+  }
 }
 
-export function addShift(shifts, employees, id, values) {
-  return [...shifts, { id, ...validateShift(shifts, employees, values) }];
+export function addShift(shifts, employees, id, values, unavailable = []) {
+  validateShift(shifts, employees, values, unavailable);
+  const { employeeId, date, start, end } = values;
+  return [...shifts, { id, employeeId, date, start, end }];
 }
 
-export function updateShift(shifts, employees, id, values) {
-  const updated = { id, ...validateShift(shifts, employees, values, id) };
-  return shifts.map(shift => shift.id === id ? updated : shift);
+export function updateShift(shifts, employees, id, values, unavailable = []) {
+  validateShift(shifts, employees, values, unavailable, id);
+  const { employeeId, date, start, end } = values;
+  return shifts.map(shift => shift.id === id ? { id, employeeId, date, start, end } : shift);
+}
+
+export function addUnavailable(unavailable, employees, shifts, id, values) {
+  validateInterval(employees, values);
+  if (shifts.some(shift => overlaps(shift, values))) {
+    throw new Error('Tidsrummet overlapper en planlagt vagt for medarbejderen.');
+  }
+  const { employeeId, date, start, end } = values;
+  return [...unavailable, { id, employeeId, date, start, end }];
+}
+
+export function removeUnavailable(unavailable, id) {
+  return unavailable.filter(interval => interval.id !== id);
 }
 
 export function removeShift(shifts, id) {
