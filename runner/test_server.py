@@ -12,6 +12,7 @@ import urllib.error
 import urllib.request
 sys.path.insert(0,str(Path(__file__).parent))
 from server import Runner, Rejected, JobTimeout, CodexBackend, make_server, validate_result, execute_process
+from file_scope import FileScopeError
 
 def result(status='done'):
     return dict(status=status,summary='Lokal test',tests=['Fixture kontrolleret'],questions=['Hvilken farve?'] if status=='question' else [],files_changed=['app/demo.txt'])
@@ -93,6 +94,12 @@ class RunnerTests(unittest.TestCase):
     def test_question(self):
         self.backend.output=result('question');self.start_job();job=self.finished()
         self.assertEqual(job['result']['questions'],['Hvilken farve?'])
+        self.assertEqual(self.call('/jobs/'+job['job_id']+'/pull-request',{})[0],409)
+    def test_file_scope_violation_is_stuck_without_pull_request(self):
+        self.backend.output=FileScopeError('Ændringer uden for godkendte filer blev afvist; ingen ændringer afleveret.')
+        self.start_job();job=self.finished()
+        self.assertEqual(job['state'],'stuck')
+        self.assertIn('godkendte filer',job['result']['summary'])
         self.assertEqual(self.call('/jobs/'+job['job_id']+'/pull-request',{})[0],409)
     def test_invalid_result(self):
         self.backend.output={'status':'done'};self.start_job();self.assertEqual(self.finished()['state'],'stuck')

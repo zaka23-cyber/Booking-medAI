@@ -15,6 +15,7 @@ import threading
 import time
 import uuid
 import isolation
+import file_scope
 
 STATES = {"Ideas", "Refining", "Ready for approval", "Approved", "Building", "Waiting for you", "Stuck", "Your QA", "Done"}
 TERMINAL = {"done", "question", "stuck"}
@@ -108,6 +109,9 @@ class CodexBackend:
         self.config = json.loads((self.root / "config/factory.json").read_text())
         self.repo = self.config["owner"] + "/" + self.config["repository"]
         self.owner = self.config["allowed_issue_author"]
+        self.file_permissions = file_scope.load_policy(self.root / 'config/task-permissions.json')
+        if not self.config.get('isolate_agent'):
+            raise file_scope.FileScopeError('Filbegrænsningen kræver den isolerede agent.')
         if not re.fullmatch(r"main|issue-[1-9][0-9]*", base_ref):
             raise ValueError("Base skal være main eller en konkret issue-N-branch.")
 
@@ -142,6 +146,9 @@ class CodexBackend:
         return [comment for page in json.loads(result) for comment in page]
 
     def run(self, job):
+        allowed_paths = self.file_permissions.get(job['number'])
+        if not allowed_paths:
+            raise file_scope.FileScopeError('Opgaven mangler godkendte filer; kodeagenten er ikke startet.')
         deadline = time.monotonic() + 1800
         self.deadline = deadline
         folder = self.state_dir / job["job_id"]
@@ -165,8 +172,13 @@ class CodexBackend:
         known = any(json.loads(p.read_text()).get("number") == job["number"] and p.parent.name != job["job_id"] for p in previous)
         if self.command(["git", "status", "--porcelain"], worktree) and not known:
             raise ValueError("Ukendt worktree indeholder ændringer; de skal gennemgås manuelt.")
+        branch_changes = self.command(['git', 'diff', '--no-renames', '--name-only', '-z', 'origin/' + self.base_ref + '...HEAD'], worktree)
+        pending_changes = self.command(['git', 'diff', '--no-renames', '--name-only', '-z', 'HEAD'], worktree)
+        untracked = self.command(['git', 'ls-files', '--others', '--exclude-standard', '-z'], worktree)
+        file_scope.check_paths(filter(None, (branch_changes + '\0' + pending_changes + '\0' + untracked).split('\0')), allowed_paths)
         comments = [{"id": c["id"], "body": c["body"]} for c in self.comments(job["number"]) if c.get("user", {}).get("login") == self.owner]
         task = json.dumps({"title": issue["title"], "body": issue["body"], "comments": comments}, ensure_ascii=False)
+        task += '\nTEKNISK GODKENDTE SKRIVEOMRÅDER: ' + json.dumps(allowed_paths, ensure_ascii=False)
         if len(task) > 60000:
             raise ValueError("Opgaven og kommentarhistorikken er for lange; opdel opgaven.")
         prompt = """Du er kodeagenten i eksamensfabrikken. Læs AGENTS.md og implementér kun denne godkendte opgave.
@@ -186,7 +198,7 @@ GODKENDT OPGAVE OG EJERENS KOMMENTARER:\n""" + task
         workspace=None
         try:
             if self.config.get('isolate_agent'):
-                raw,workspace=isolation.run_agent(self.root,worktree,folder,job,deadline,prompt,execute_process)
+                raw,workspace=isolation.run_agent(self.root,worktree,folder,job,deadline,prompt,execute_process,allowed_paths)
             else:
                 code = execute_process(args, worktree, folder, max(0.01, deadline - time.monotonic()), prompt)
                 if code:raise ValueError(f"Codex afsluttede med kode {code}. Se den private log.")
@@ -197,8 +209,9 @@ GODKENDT OPGAVE OG EJERENS KOMMENTARER:\n""" + task
         result['execution_mode']='isolated' if self.config.get('isolate_agent') else 'host'
         if result["status"] == "done":
             validate_issue(self.issue(job["number"]), self.owner, "Building")
-            changed=set(filter(None,(self.command(['git','diff','--name-only','HEAD','-z'],worktree)+'\0'+
+            changed=set(filter(None,(self.command(['git','diff','--no-renames','--name-only','HEAD','-z'],worktree)+'\0'+
                                      self.command(['git','ls-files','--others','--exclude-standard','-z'],worktree)).split('\0')))
+            file_scope.check_paths(changed, allowed_paths)
             if self.config.get('verify_after_agent'):
                 checks=self.config.get('verification_commands',[])
                 if not checks:raise ValueError('Uafhængige testkommandoer mangler i runnerens konfiguration.')
@@ -331,6 +344,8 @@ class Runner:
             # Fejldetaljer og kommando-output holdes i den private log.
             (self.state_dir / job["job_id"] / "error.txt").write_text(repr(error))
             message = "Kørslen overskred 30 minutter og blev stoppet." if isinstance(error, JobTimeout) else "Runneren eller kodeagenten fejlede. Se den private log, før du prøver igen."
+            if isinstance(error, file_scope.FileScopeError):
+                message = str(error)
             result = {"status": "stuck", "summary": message, "tests": [], "questions": [], "files_changed": []}
         with self.lock:
             self.backend.deadline = None
@@ -378,7 +393,8 @@ def make_server(runner, token, address=("127.0.0.1", 8767)):
                     with runner.lock:
                         runner.expire()
                         mode='isolated' if getattr(runner.backend,'config',{}).get('isolate_agent') else 'host'
-                        self.reply(200, {"service": "factory-basic-b", "pid": os.getpid(), "busy": any(not j.get("acknowledged") for j in runner.jobs.values()),'mode':mode,'base_ref':getattr(runner.backend,'base_ref','main')})
+                        self.reply(200, {"service": "factory-basic-b", "pid": os.getpid(), "busy": any(not j.get("acknowledged") for j in runner.jobs.values()),'mode':mode,'base_ref':getattr(runner.backend,'base_ref','main'),
+                                         'file_scope_enforced': hasattr(runner.backend, 'file_permissions')})
                     return
                 if not hmac.compare_digest(self.headers.get("Authorization", ""), "Bearer " + token):
                     raise Rejected("HTTP-nøgle mangler eller er forkert.", 401)
