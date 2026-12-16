@@ -71,6 +71,49 @@
       "Opret vagt og Gem vagt kan aktiveres med tastatur"
     ]
   },
-  "user_review": "Afventer brugerens egen afprøvning og gennemgang af PR 12.",
+  "user_review": {
+    "date": "2026-12-16",
+    "checks": [
+      {
+        "action": "Afvis en ekstra vagt til Ali kl. 11:00–13:00, når Ali allerede har 08:00–12:00 samme dag",
+        "result": "Brugeren bekræfter beskeden om en eksisterende overlappende vagt.",
+        "user_reply": "ja den siger medarbejderen har allerede en vagt der overlapper, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Opret Ali kl. 12:00–16:00 direkte efter Alis vagt kl. 08:00–12:00 samme dag",
+        "result": "Brugeren bekræfter, at Ali 12:00–16:00 står under mandag.",
+        "user_reply": "ja nu står der Ali 12:00–16:00 under mandag, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Ret Alis første vagt fra 08:00–12:00 til 08:15–12:00 uden selvkonflikt",
+        "result": "Brugeren bekræfter, at Ali 08:15–12:00 vises uden fejl.",
+        "user_reply": "ja nu står der Ali 08:15–12:00 uden fejl, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Forsøg at fjerne Ali fra medarbejderlisten, mens Ali stadig har vagter",
+        "result": "Brugeren bekræfter beskeden Fjern medarbejderens vagter først og at Ali bliver på listen.",
+        "user_reply": "ja den siger Fjern medarbejderens vagter først og Ali er stadig på listen, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Slet begge Alis vagter og fjern derefter Ali uden at påvirke Mia",
+        "result": "Brugeren bekræfter, at Ali er fjernet, mens Mia og hendes vagt stadig er der.",
+        "user_reply": "ja Ali er væk og Mia og hendes vagt er stadig der, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      },
+      {
+        "action": "Skift til næste uge og tilbage uden at miste Mia eller hendes vagt",
+        "result": "Brugeren bekræfter, at Mias vagt skjules i næste uge og vises igen ved tilbagegang, mens Mia bliver på medarbejderlisten.",
+        "user_reply": "ja Mias vagt forsvinder i næste uge og kommer tilbage når jeg går tilbage, og Mia bliver på listen, hva så nu bro",
+        "source": "Brugerens egen afprøvning, rapporteret i chatten"
+      }
+    ],
+    "diff_review": "Afventer brugerens egen gennemgang.",
+    "merge_approved": false,
+    "source": "Brugerens egne svar i chatten"
+  },
   "merged": false
 }

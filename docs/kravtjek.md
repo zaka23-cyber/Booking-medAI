@@ -1,6 +1,6 @@
 # Kravtjek den 16. december 2026
 
-Projektet er ikke afleveringsklart endnu. Den første appopgave er bygget, personligt afprøvet og gennemgået af brugeren. PR 9 er merged med brugerens udtrykkelige godkendelse. Opgave 3 er bygget i PR 12 og afventer brugerens egen prøve og gennemgang. Flere appopgaver og den afsluttende vurdering mangler.
+Projektet er ikke afleveringsklart endnu. Den første appopgave er bygget, personligt afprøvet og gennemgået af brugeren. PR 9 er merged med brugerens udtrykkelige godkendelse. Opgave 3 er bygget i PR 12 og personligt afprøvet af brugeren med seks prøver. Brugerens diffgennemgang og godkendelse af PR 12 afventer. Flere appopgaver og den afsluttende vurdering mangler.
 
 Grundlag: [eksamensopgaven, version 2](https://vogelsang.github.io/AI-Agenter-E2026-public/projects/factory-project.html). Kontrollen gælder Booking-medAI; gamle skakopgaver tælles ikke med.
 

@@ -45,3 +45,7 @@ To startforsøg nåede n8n og runneren, men stoppede med HTTP 503 fra modelforbi
 ## Andet appresultat, 16. december 2026
 
 Efter gatewayens genstart byggede job b6e086e2-92c7-4ac3-8c3d-550be2263bb0 opgave 3 på cirka to minutter. Resultatworkflowet åbnede PR 12. Runnerens uafhængige kontrol bestod 14 apptests, 26 runnertests og workflowkontrakten. Alle syv ændrede filer ligger i app/vagtplan, og ingen eksisterende testfiler blev ændret. Codex gennemgik diffen og prøvede appen med Ali og Mia: samtidige vagter for forskellige personer, overlap, tilstødende vagter, rettelse, ugevalg og sletning gav de forventede resultater. Brugerens egen prøve og gennemgang af PR 12 mangler. Opgave 4 er ikke frigivet. Se docs/evidence/02-vagter-overlap.json.
+
+## Brugerens seks prøver af opgave 3, 16. december 2026
+
+Brugeren bekræftede i chatten: en overlappende vagt til Ali blev afvist; en tilstødende vagt 12:00–16:00 blev oprettet; første vagt kunne rettes til 08:15–12:00 uden fejl; Ali kunne ikke fjernes med vagter; efter sletning af Alis to vagter kunne Ali fjernes, mens Mia og hendes vagt blev bevaret; uge frem skjulte Mias vagt, og uge tilbage viste den igen med Mia på listen. Det er brugerens egne afprøvninger. Diffgennemgang og konkret mergegodkendelse af PR 12 afventer stadig.
