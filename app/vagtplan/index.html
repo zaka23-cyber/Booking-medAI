@@ -18,11 +18,37 @@
       </nav>
       <p id="week-range" role="status"></p>
       <ol id="days" class="days"></ol>
+      <form id="shift-form" novalidate>
+        <div class="actions">
+          <div>
+            <label for="shift-date">Dato</label>
+            <input id="shift-date" type="date" required>
+          </div>
+          <div>
+            <label for="shift-employee">Medarbejder</label>
+            <select id="shift-employee" required></select>
+          </div>
+          <div>
+            <label for="shift-start">Start</label>
+            <input id="shift-start" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+          <div>
+            <label for="shift-end">Slut</label>
+            <input id="shift-end" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+        </div>
+        <p id="shift-error" role="alert"></p>
+        <div class="actions">
+          <button id="shift-save" type="submit">Opret vagt</button>
+          <button id="shift-cancel" type="button" hidden>Annullér</button>
+        </div>
+      </form>
     </section>
     <section aria-labelledby="employees-heading">
       <h2 id="employees-heading">Medarbejdere</h2>
       <p id="empty">Der er ingen medarbejdere endnu.</p>
       <ul id="employees"></ul>
+      <p id="employee-remove-error" role="alert"></p>
       <form id="employee-form">
         <label for="employee-name">Medarbejdernavn</label>
         <textarea id="employee-name" rows="1" aria-describedby="name-error"></textarea>
