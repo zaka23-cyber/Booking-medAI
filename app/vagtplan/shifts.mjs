@@ -7,7 +7,7 @@ export function dateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
-function validDate(value) {
+export function validDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000-')) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
@@ -37,6 +37,32 @@ function overlaps(interval, { employeeId, date, start, end }) {
 function timeInMinutes(time) {
   const [hours, minutes] = time.split(':').map(Number);
   return hours * 60 + minutes;
+}
+
+function formatTime(minutes) {
+  const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
+  return `${hours}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+export function staffingGaps(dayShifts, target = 1) {
+  const gaps = [];
+  if (target === 0) return gaps;
+
+  for (let minute = 8 * 60; minute < 20 * 60; minute += 15) {
+    const start = formatTime(minute);
+    const end = formatTime(minute + 15);
+    const actual = dayShifts.filter(shift => shift.start <= start && start < shift.end).length;
+    const missing = target - actual;
+    if (missing <= 0) continue;
+
+    const previous = gaps.at(-1);
+    if (previous?.end === start && previous.missing === missing) {
+      previous.end = end;
+    } else {
+      gaps.push({ start, end, missing });
+    }
+  }
+  return gaps;
 }
 
 function duration({ start, end }) {
