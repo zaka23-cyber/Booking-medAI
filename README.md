@@ -2,7 +2,7 @@
 
 Mit eksamensprojekt er en softwarefabrik, der kan tage en GitHub-opgave, præcisere den med AI og få Codex til at bygge et forslag til ændringer. Testcasen er en vagtplanlægger til en lille butik.
 
-**Status:** De to første appopgaver er personligt afprøvet og gennemgået af brugeren. [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9) og [PR 12](https://github.com/zaka23-cyber/Booking-medAI/pull/12) er merged. Tredje appdel, tilgængelighed og ugentlige timer, er bygget i [PR 13](https://github.com/zaka23-cyber/Booking-medAI/pull/13) og er personligt afprøvet af brugeren med otte prøver. Brugerens diffgennemgang og konkrete godkendelse af PR 13 afventer. De seks specifikationer i issue 2–7 er godkendt og køres én ad gangen efter den foregående merge. Gamle skakkørsler tæller ikke med.
+**Status:** De tre første appopgaver er personligt afprøvet og gennemgået af brugeren. [PR 9](https://github.com/zaka23-cyber/Booking-medAI/pull/9), [PR 12](https://github.com/zaka23-cyber/Booking-medAI/pull/12) og [PR 13](https://github.com/zaka23-cyber/Booking-medAI/pull/13) er merged efter konkrete godkendelser. Den fjerde appopgave, bemanding, er bygget i [PR 14](https://github.com/zaka23-cyber/Booking-medAI/pull/14). Codex har afprøvet resultatet; brugerens egne appprøver og diffgennemgang mangler. De seks specifikationer i issue 2–7 er godkendt og køres én ad gangen efter den foregående merge. Gamle skakkørsler tæller ikke med.
 
 ## Hvad appen skal kunne
 
@@ -39,4 +39,4 @@ På en branch med appen køres dens tests med `node --test app/vagtplan/*.test.m
 
 ## Eksamensgrundlag
 
-[Opgavebeskrivelsen](https://vogelsang.github.io/AI-Agenter-E2026-public/projects/factory-project.html) tillader egen testcase. Der skal dokumenteres mindst fem rigtige opgaver, og den studerende skal kunne forklare fabrikkens valg og vise sin egen kontrol. Rapporten skrives ud fra de nye faktiske kørsler. Den er ikke lavet endnu.
+[Opgavebeskrivelsen](https://vogelsang.github.io/AI-Agenter-E2026-public/projects/factory-project.html) tillader egen testcase. Der skal dokumenteres mindst fem rigtige opgaver, og den studerende skal kunne forklare fabrikkens valg og vise sin egen kontrol. En rapport med billeder findes i Google Docs og Word. Den er stadig en arbejdsversion, som opdateres med faktiske kørsler og brugerens gennemgang før aflevering.

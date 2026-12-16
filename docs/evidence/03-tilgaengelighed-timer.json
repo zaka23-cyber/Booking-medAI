@@ -95,11 +95,17 @@
         "source": "Brugerens egen afprøvning, rapporteret i chatten"
       }
     ],
-    "diff_review": "Afventer brugerens egen gennemgang.",
-    "merge_approved": false,
-    "source": "Brugerens egne svar i chatten. Codex hjalp med vejledning og nogle formularfelter."
+    "diff_review": "Brugeren bekræftede sin egen gennemgang af PR 13 og godkendte merge den 16. december 2026.",
+    "merge_approved": true,
+    "source": "Brugerens egne svar i chatten. Codex hjalp med vejledning og nogle formularfelter.",
+    "approval": {
+      "date": "2026-12-16",
+      "source": "Brugerens udtrykkelige besked i chatten",
+      "user_reply": "ja bro jeg har gennemgået PR 13 og godkender merge, lad os gå videre til næste opgave med bemanding er eksamens opgvan ikke færsdig endu",
+      "head_sha": "1a6d7ddb64225dd48c1ba9f81b43f6632170f2a6"
+    }
   },
-  "merged": false,
+  "merged": true,
   "browser_check": {
     "performed_by": "Codex, ikke brugerens personlige gennemgang",
     "date": "2026-12-16",
@@ -118,5 +124,6 @@
       "sænkning til 3 timer i en uge med 2,25 timer afvises, fordi en anden uge har 4,25 planlagte timer",
       "Gem grænse, Tilføj utilgængelighed og Gem vagt aktiveret med tastatur"
     ]
-  }
+  },
+  "merge_commit_sha": "e941b6e3be3f039ce98c2b2dd344419b21cb1fa0"
 }

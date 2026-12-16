@@ -61,3 +61,13 @@ Job b372d378-6f27-4e3d-b3b0-052f2a64a632 byggede opgave 4 oven på merge af PR 1
 ## Brugerens otte prøver af opgave 4, 16. december 2026
 
 Brugeren har med vejledning afprøvet og bekræftet: afvisning af grænsen 3 ved fire planlagte timer; accept af grænsen 4; afvisning af en ekstra vagt over grænsen; oprettelse af utilgængelighed uden ændring af arbejdstimer; afvisning af en vagt i utilgængelighed; afvisning af utilgængelighed oven i en vagt; fjernelse af utilgængelighed og efterfølgende accept af vagten med 4,25 planlagte timer; samt 0 timer i næste uge og bevarede vagter og 4,25 timer ved tilbagegang. Ved den første prøve med en ekstra vagt viste brugerens billede en anden fejl i utilgængelighedsformularen. Codex fandt og udfyldte den korrekte formular; først brugerens efterfølgende aktivering og bekræftelse er registreret som bestået timegrænseprøve. Undervejs blev forskellen på tilgængelighed og utilgængelighed forklaret. PR 13 er endnu ikke godkendt til merge.
+
+## Merge af PR 13 og frigivelse af bemanding, 16. december 2026
+
+Efter de otte personlige appprøver bekræftede brugeren sin egen gennemgang af PR 13 og godkendte konkret merge: ja bro jeg har gennemgået PR 13 og godkender merge, lad os gå videre til næste opgave med bemanding. PR 13 blev merged i e941b6e3be3f039ce98c2b2dd344419b21cb1fa0. Først derefter blev den tidligere godkendte specifikation i issue 5 frigivet som Approved. n8n startede job 49b0ab9c-2a76-4f5f-a5a8-e6e2cc6bd264 kl. 17:22:42 UTC. Bemanding vises som manglende medarbejdere pr. tidsrum; der er ikke godkendt automatisk vagtfordeling.
+
+## Bemanding afleveret som PR 14, 16. december 2026
+
+Job 49b0ab9c-2a76-4f5f-a5a8-e6e2cc6bd264 sluttede med done kl. 17:24:10 UTC efter cirka 1 minut og 28 sekunder. n8n åbnede PR 14 kl. 17:24:15 UTC. Den er bygget fra merge af PR 13. Runneren bestod 23 apptests, 26 runnertests og workflowkontrakten. De fire ændrede filer ligger i app/vagtplan; ingen eksisterende testfiler eller .github blev ændret. Agenten kunne ikke oprette en Git-branch i sin skrivebeskyttede projektkopi. Runneren oprettede og afleverede korrekt branch issue-5; forsøget gav ingen udvidet adgang.
+
+Codex gennemgik de fire filer og prøvede en tom uge, mål 0, to samtidige medarbejdere, tilstødende vagter, ændring og sletning af en vagt samt ugevalg. Visningen blev opdateret med det forventede antal manglende medarbejdere og sammenhængende tidsrum. Browserprøverne er Codex' kontrol. Brugerens egne prøver og gennemgang af PR 14 mangler; issue 6 frigives ikke før konkret godkendelse og merge. Se docs/evidence/04-bemanding.json.
