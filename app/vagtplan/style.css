@@ -1,0 +1,112 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172a26;
+  background: #edf4f0;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 62rem;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+section {
+  background: white;
+  border: 1px solid #c6d8cf;
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-block: 1rem;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  border: 1px solid #526f63;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.75rem;
+}
+
+button {
+  background: #e2efe8;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #cce4d7;
+}
+
+:focus-visible {
+  outline: 3px solid #184fad;
+  outline-offset: 3px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 0.5rem;
+}
+
+.days,
+#employees {
+  list-style: none;
+  padding: 0;
+}
+
+.days li {
+  background: #edf4f0;
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+}
+
+.days time {
+  display: block;
+}
+
+#employees li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #c6d8cf;
+}
+
+#employees span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  width: min(100%, 24rem);
+  resize: vertical;
+}
+
+#name-error {
+  color: #962324;
+  margin-block: 0.5rem;
+}
