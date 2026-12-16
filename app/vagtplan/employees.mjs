@@ -27,6 +27,9 @@ export function renameEmployee(employees, id, rawName) {
   return employees.map(employee => employee.id === id ? { ...employee, name } : employee);
 }
 
-export function removeEmployee(employees, id) {
+export function removeEmployee(employees, id, shifts = []) {
+  if (shifts.some(shift => shift.employeeId === id)) {
+    throw new Error('Fjern medarbejderens vagter først.');
+  }
   return employees.filter(employee => employee.id !== id);
 }
