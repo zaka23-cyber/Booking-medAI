@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vagtplan</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Vagtplan</h1>
+    <section aria-labelledby="week-heading">
+      <h2 id="week-heading">Uge</h2>
+      <nav class="actions" aria-label="Skift uge">
+        <button id="previous" type="button">Forrige uge</button>
+        <button id="next" type="button">Næste uge</button>
+      </nav>
+      <p id="week-range" role="status"></p>
+      <ol id="days" class="days"></ol>
+      <form id="shift-form" novalidate>
+        <div class="actions">
+          <div>
+            <label for="shift-date">Dato</label>
+            <input id="shift-date" type="date" required>
+          </div>
+          <div>
+            <label for="shift-employee">Medarbejder</label>
+            <select id="shift-employee" required></select>
+          </div>
+          <div>
+            <label for="shift-start">Start</label>
+            <input id="shift-start" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+          <div>
+            <label for="shift-end">Slut</label>
+            <input id="shift-end" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+        </div>
+        <p id="shift-error" role="alert"></p>
+        <div class="actions">
+          <button id="shift-save" type="submit">Opret vagt</button>
+          <button id="shift-cancel" type="button" hidden>Annullér</button>
+        </div>
+      </form>
+      <h3>Utilgængelighed</h3>
+      <form id="unavailable-form" novalidate>
+        <div class="actions">
+          <div>
+            <label for="unavailable-date">Dato</label>
+            <input id="unavailable-date" type="date" required>
+          </div>
+          <div>
+            <label for="unavailable-employee">Medarbejder</label>
+            <select id="unavailable-employee" required></select>
+          </div>
+          <div>
+            <label for="unavailable-start">Start</label>
+            <input id="unavailable-start" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+          <div>
+            <label for="unavailable-end">Slut</label>
+            <input id="unavailable-end" type="time" min="08:00" max="20:00" step="900" required>
+          </div>
+        </div>
+        <p id="unavailable-error" role="alert"></p>
+        <div class="actions">
+          <button id="unavailable-save" type="submit">Tilføj utilgængelighed</button>
+        </div>
+      </form>
+    </section>
+    <section aria-labelledby="employees-heading">
+      <h2 id="employees-heading">Medarbejdere</h2>
+      <p id="empty">Der er ingen medarbejdere endnu.</p>
+      <ul id="employees"></ul>
+      <p id="employee-remove-error" role="alert"></p>
+      <form id="employee-form">
+        <label for="employee-name">Medarbejdernavn</label>
+        <textarea id="employee-name" rows="1" aria-describedby="name-error"></textarea>
+        <p id="name-error" role="alert"></p>
+        <div class="actions">
+          <button id="save" type="submit">Opret medarbejder</button>
+          <button id="cancel" type="button" hidden>Annullér</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
