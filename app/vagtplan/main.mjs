@@ -4,6 +4,7 @@ import {
   addShift, addUnavailable, dateKey, getWeekShifts, plannedMinutes,
   removeShift, removeUnavailable, staffingGaps, updateShift, weeklyLimit,
 } from './shifts.mjs';
+import { loadPlan, savePlan } from './storage.mjs';
 
 const daysList = document.querySelector('#days');
 const weekRange = document.querySelector('#week-range');
@@ -45,7 +46,17 @@ let nextShiftId = 1;
 let editingShiftId = null;
 let unavailable = [];
 let nextUnavailableId = 1;
-const staffingTargets = new Map();
+let staffingTargets = new Map();
+
+const planStatus = document.querySelector('#plan-status');
+
+function nextAvailableId(records, candidate = 1) {
+  const used = new Set(records.map(record => record.id));
+  while (used.has(candidate) || !Number.isSafeInteger(candidate)) {
+    candidate = candidate >= Number.MAX_SAFE_INTEGER ? 1 : candidate + 1;
+  }
+  return candidate;
+}
 
 const hoursFormat = new Intl.NumberFormat('da-DK');
 
@@ -304,6 +315,44 @@ function renderEmployees() {
   renderHours();
 }
 
+document.querySelector('#save-plan').addEventListener('click', () => {
+  try {
+    savePlan({
+      week: dateKey(monday), employees, shifts, unavailable, staffingTargets: [...staffingTargets],
+    });
+    planStatus.textContent = 'Planen er gemt.';
+  } catch (error) {
+    planStatus.textContent = error.message;
+  }
+});
+
+document.querySelector('#load-plan').addEventListener('click', () => {
+  let plan;
+  try {
+    plan = loadPlan();
+  } catch (error) {
+    planStatus.textContent = error.message;
+    return;
+  }
+
+  monday = new Date(`${plan.week}T12:00:00`);
+  ({ employees, shifts, unavailable } = plan);
+  staffingTargets = new Map(plan.staffingTargets);
+  nextId = nextAvailableId(employees);
+  nextShiftId = nextAvailableId(shifts);
+  nextUnavailableId = nextAvailableId(unavailable);
+
+  resetForm();
+  resetShiftForm();
+  unavailableForm.reset();
+  unavailableDate.value = dateKey(monday);
+  unavailableError.textContent = '';
+  employeeRemoveError.textContent = '';
+  renderEmployees();
+  renderWeek();
+  planStatus.textContent = 'Den gemte plan er hentet.';
+});
+
 document.querySelector('#previous').addEventListener('click', () => changeWeek(-7));
 document.querySelector('#next').addEventListener('click', () => changeWeek(7));
 
@@ -319,7 +368,7 @@ form.addEventListener('submit', event => {
   try {
     if (id === null) {
       employees = addEmployee(employees, nextId, nameInput.value);
-      nextId += 1;
+      nextId = nextAvailableId(employees, nextId + 1);
     } else {
       employees = renameEmployee(employees, id, nameInput.value);
     }
@@ -349,7 +398,7 @@ shiftForm.addEventListener('submit', event => {
   try {
     if (id === null) {
       shifts = addShift(shifts, employees, nextShiftId, values, unavailable);
-      nextShiftId += 1;
+      nextShiftId = nextAvailableId(shifts, nextShiftId + 1);
     } else {
       shifts = updateShift(shifts, employees, id, values, unavailable);
     }
@@ -383,7 +432,7 @@ unavailableForm.addEventListener('submit', event => {
   };
   try {
     unavailable = addUnavailable(unavailable, employees, shifts, nextUnavailableId, values);
-    nextUnavailableId += 1;
+    nextUnavailableId = nextAvailableId(unavailable, nextUnavailableId + 1);
   } catch (validationError) {
     unavailableError.textContent = validationError.message;
     return;
